@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+title: "Leontief: U.S. Input-Output Tables Analysis"
+message: "If you use this software or data, please cite it using the metadata from this file."
+type: software
+authors:
+  - family-names: Anderson
+    given-names: Nicholas
+    email: <maintainer>@gmail.com
+    affiliation: "The New School for Social Research"
+    # orcid: "https://orcid.org/0000-0000-0000-0000"  # Nick to fill
+repository-code: "https://github.com/andenick/leontief"
+abstract: >-
+  An open analysis toolkit and website for U.S. and international input-output
+  (I-O) accounts. Collects every annual U.S. BEA I-O table from 1997 through 2024
+  at the BEA Summary 71-sector level, derives the standard matrices (Use, Supply,
+  direct-requirements A, A_square, the Leontief inverse, value-added, and
+  final-demand), validates them against BEA benchmark figures, and publishes
+  machine-readable downloads (CSV/XLSX/JSON/Parquet) with a tutorial track and
+  reproducible studies via a FastAPI website. Named after Wassily Leontief.
+  Code-only release.
+keywords:
+  - input-output
+  - leontief
+  - bea
+  - economics
+  - reproducible-research
+# version:        # no tagged release; Nick to fill
+# date-released:  # no tagged release; Nick to fill
+license: MIT

@@ -1,0 +1,47 @@
+Leontief: U.S. Input-Output Tables Analysis
+
+This repository is dual-licensed, matching the license promise in README.md
+("The derived matrices, documentation, and site content are intended for release
+under CC BY 4.0 (attribution required); study code bundles under MIT.").
+
+CODE LICENSE: MIT
+=================
+
+Copyright (c) 2026 Nicholas Anderson
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+DATA LICENSE: CC-BY-4.0
+=======================
+
+The derived matrices (Use, Supply, A, A_square, Leontief inverse, value-added,
+final-demand), documentation, tutorials, and site content produced by this
+project are licensed under Creative Commons Attribution 4.0 International
+(CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
+
+You are free to share and adapt the material for any purpose, provided you give
+appropriate credit by citing:
+
+  Anderson, N. (2026). Leontief: U.S. Input-Output Tables Analysis.
+  https://github.com/andenick/leontief
+
+All input-output source data is from the U.S. Bureau of Economic Analysis (BEA)
+annual input-output accounts, which are U.S. government public domain. This
+license applies only to the derived matrices, transformations, documentation, and
+arrangement produced by this project, not to the upstream BEA sources themselves.
