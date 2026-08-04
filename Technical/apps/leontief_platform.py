@@ -87,7 +87,7 @@ def load_all_methods():
 @st.cache_data
 def load_comparison_data():
     """Load comprehensive comparison data."""
-    excel_path = (Path(os.environ.get("DATA_ROOT") or Path(__file__).resolve().parents[2]) / "Outputs/Data/[2025.10.10] comprehensive_methods_comparison.xlsx")
+    excel_path = (Path(os.environ.get("DATA_ROOT") or Path(__file__).resolve().parents[2]) / "Outputs/Data/comprehensive_methods_comparison.xlsx")
     return pd.read_excel(excel_path, sheet_name='Complete_Analysis')
 
 @st.cache_data
@@ -761,7 +761,7 @@ def tab_data_export(method1, method2, method3, industry_data):
         st.download_button(
             label="📥 Download Combined Multipliers (CSV)",
             data=csv_combined,
-            file_name="wassily_combined_multipliers.csv",
+            file_name="leontief_combined_multipliers.csv",
             mime="text/csv"
         )
 
@@ -770,7 +770,7 @@ def tab_data_export(method1, method2, method3, industry_data):
         st.download_button(
             label="📥 Download M1 Multipliers (CSV)",
             data=csv_m1,
-            file_name="wassily_method1_multipliers.csv",
+            file_name="leontief_method1_multipliers.csv",
             mime="text/csv"
         )
 
@@ -779,7 +779,7 @@ def tab_data_export(method1, method2, method3, industry_data):
         st.download_button(
             label="📥 Download M2 Multipliers (CSV)",
             data=csv_m2,
-            file_name="wassily_method2_multipliers.csv",
+            file_name="leontief_method2_multipliers.csv",
             mime="text/csv"
         )
 
@@ -807,7 +807,7 @@ def tab_data_export(method1, method2, method3, industry_data):
         st.download_button(
             label="📥 Download Summary Statistics (CSV)",
             data=csv_summary,
-            file_name="wassily_summary_statistics.csv",
+            file_name="leontief_summary_statistics.csv",
             mime="text/csv"
         )
 
@@ -827,7 +827,7 @@ def tab_data_export(method1, method2, method3, industry_data):
         st.download_button(
             label="📥 Download Ratio Statistics (CSV)",
             data=csv_ratio,
-            file_name="wassily_ratio_statistics.csv",
+            file_name="leontief_ratio_statistics.csv",
             mime="text/csv"
         )
 

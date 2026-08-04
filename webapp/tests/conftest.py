@@ -1,4 +1,4 @@
-"""pytest configuration and shared fixtures for Wassily webapp tests."""
+"""pytest configuration and shared fixtures for Leontief webapp tests."""
 from __future__ import annotations
 
 import json

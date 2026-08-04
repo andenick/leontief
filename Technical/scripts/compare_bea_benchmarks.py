@@ -130,7 +130,7 @@ def calculate_bea_multipliers(L_matrix: pd.DataFrame) -> pd.Series:
     return multipliers
 
 
-def load_wassily_results(filepath: Path) -> dict:
+def load_leontief_results(filepath: Path) -> dict:
     """Load Leontief analysis results."""
     print(f"\nLoading Leontief results from: {filepath.name}")
 
@@ -147,25 +147,25 @@ def load_wassily_results(filepath: Path) -> dict:
     return results
 
 
-def compare_results(bea_mult, wassily_mult, bea_L, wassily_L):
+def compare_results(bea_mult, leontief_mult, bea_L, leontief_L):
     """
     Compare BEA and Leontief results.
 
     Args:
         bea_mult: BEA output multipliers
-        wassily_mult: Leontief output multipliers
+        leontief_mult: Leontief output multipliers
         bea_L: BEA Leontief inverse
-        wassily_L: Wassily Leontief inverse
+        leontief_L: Wassily Leontief inverse
     """
     print("\n" + "="*80)
     print("COMPARISON: BEA vs Leontief")
     print("="*80)
 
     # Find common industries
-    common_industries = set(bea_mult.index) & set(wassily_mult.index)
+    common_industries = set(bea_mult.index) & set(leontief_mult.index)
     print(f"\nCommon industries: {len(common_industries)}")
     print(f"  BEA industries: {len(bea_mult)}")
-    print(f"  Leontief industries: {len(wassily_mult)}")
+    print(f"  Leontief industries: {len(leontief_mult)}")
 
     if len(common_industries) == 0:
         print("\n[WARNING] No common industries found!")
@@ -175,10 +175,10 @@ def compare_results(bea_mult, wassily_mult, bea_L, wassily_L):
 
     # Align to common industries
     bea_common = bea_mult.loc[list(common_industries)].sort_index()
-    wassily_common = wassily_mult.loc[list(common_industries)].sort_index()
+    leontief_common = leontief_mult.loc[list(common_industries)].sort_index()
 
     # Calculate differences
-    diff = wassily_common - bea_common
+    diff = leontief_common - bea_common
     abs_diff = np.abs(diff)
     pct_diff = (diff / bea_common * 100)
 
@@ -189,7 +189,7 @@ def compare_results(bea_mult, wassily_mult, bea_L, wassily_L):
     print(f"  Max % difference: {pct_diff.max():.2f}%")
 
     # Correlation
-    correlation = wassily_common.corr(bea_common)
+    correlation = leontief_common.corr(bea_common)
     print(f"  Correlation: {correlation:.6f}")
 
     # Show top differences
@@ -197,29 +197,29 @@ def compare_results(bea_mult, wassily_mult, bea_L, wassily_L):
     top_diff = abs_diff.nlargest(10)
     for i, (ind, diff_val) in enumerate(top_diff.items(), 1):
         bea_val = bea_common[ind]
-        wassily_val = wassily_common[ind]
-        pct = (wassily_val - bea_val) / bea_val * 100
+        leontief_val = leontief_common[ind]
+        pct = (leontief_val - bea_val) / bea_val * 100
         print(f"  {i}. {ind}:")
-        print(f"      BEA: {bea_val:.4f}, Leontief: {wassily_val:.4f}, Diff: {diff_val:.4f} ({pct:+.2f}%)")
+        print(f"      BEA: {bea_val:.4f}, Leontief: {leontief_val:.4f}, Diff: {diff_val:.4f} ({pct:+.2f}%)")
 
     # Show top matches
     print(f"\nTop 10 Closest Matches:")
     closest = abs_diff.nsmallest(10)
     for i, (ind, diff_val) in enumerate(closest.items(), 1):
         bea_val = bea_common[ind]
-        wassily_val = wassily_common[ind]
-        print(f"  {i}. {ind}: BEA={bea_val:.4f}, Leontief={wassily_val:.4f}, Diff={diff_val:.6f}")
+        leontief_val = leontief_common[ind]
+        print(f"  {i}. {ind}: BEA={bea_val:.4f}, Leontief={leontief_val:.4f}, Diff={diff_val:.6f}")
 
     # Create comparison DataFrame
     comparison_df = pd.DataFrame({
         'BEA_Multiplier': bea_common,
-        'Leontief_Multiplier': wassily_common,
+        'Leontief_Multiplier': leontief_common,
         'Absolute_Diff': abs_diff,
         'Percent_Diff': pct_diff
     })
 
     # Save comparison
-    output_path = (Path(os.environ.get("DATA_ROOT") or Path(__file__).resolve().parents[2]) / "Outputs/Data/bea_wassily_comparison.xlsx")
+    output_path = (Path(os.environ.get("DATA_ROOT") or Path(__file__).resolve().parents[2]) / "Outputs/Data/bea_leontief_comparison.xlsx")
     comparison_df.to_excel(output_path, sheet_name='Multiplier_Comparison')
     print(f"\n[OK] Comparison saved to: {output_path}")
 
@@ -233,7 +233,7 @@ def main():
 
     # Paths
     bea_file = (Path(os.environ.get("DATA_ROOT") or Path(__file__).resolve().parents[2]) / "Technical/data/raw/bea/benchmarks/ixitr2002/IndbyIndTRDetail.txt")
-    wassily_file = (Path(os.environ.get("DATA_ROOT") or Path(__file__).resolve().parents[2]) / "Outputs/Data/industry_by_industry_2002.pkl")
+    leontief_file = (Path(os.environ.get("DATA_ROOT") or Path(__file__).resolve().parents[2]) / "Outputs/Data/industry_by_industry_2002.pkl")
 
     # Load BEA data
     print("\n[1/3] Loading BEA Total Requirements...")
@@ -242,14 +242,14 @@ def main():
 
     # Load Leontief results
     print("\n[2/3] Loading Leontief Results...")
-    wassily_results = load_wassily_results(wassily_file)
-    wassily_mult = wassily_results['output_multipliers']
-    L_key = 'L_industry' if 'L_industry' in wassily_results else 'L_matrix'
-    wassily_L = wassily_results[L_key]
+    leontief_results = load_leontief_results(leontief_file)
+    leontief_mult = leontief_results['output_multipliers']
+    L_key = 'L_industry' if 'L_industry' in leontief_results else 'L_matrix'
+    leontief_L = leontief_results[L_key]
 
     # Compare
     print("\n[3/3] Comparing Results...")
-    comparison = compare_results(bea_mult, wassily_mult, bea_L, wassily_L)
+    comparison = compare_results(bea_mult, leontief_mult, bea_L, leontief_L)
 
     print("\n" + "="*80)
     print("Validation Complete!")

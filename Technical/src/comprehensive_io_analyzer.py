@@ -136,9 +136,9 @@ class ComprehensiveIOAnalyzer:
 
         # Check existing analysis results
         existing_files = {
-            'comprehensive_comparison': output_data_dir / '[2025.10.10] comprehensive_methods_comparison.xlsx',
-            'multipliers_all_methods': output_data_dir / '[2025.10.10] multipliers_all_methods.xlsx',
-            'industry_multipliers': output_data_dir / '[2025.10.10] industry_multipliers_2002.xlsx'
+            'comprehensive_comparison': output_data_dir / 'comprehensive_methods_comparison.xlsx',
+            'multipliers_all_methods': output_data_dir / 'multipliers_all_methods.xlsx',
+            'industry_multipliers': output_data_dir / 'industry_multipliers_2002.xlsx'
         }
 
         results = {'status': 'in_progress', 'files_processed': [], 'issues_found': []}
@@ -326,7 +326,7 @@ class ComprehensiveIOAnalyzer:
 
         # Load existing CTA results for comparison
         output_data_dir = self.output_dir / "Data"
-        cta_file = output_data_dir / '[2025.10.10] comprehensive_methods_comparison.xlsx'
+        cta_file = output_data_dir / 'comprehensive_methods_comparison.xlsx'
 
         if cta_file.exists():
             try:

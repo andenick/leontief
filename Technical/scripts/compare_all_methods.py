@@ -224,7 +224,7 @@ def main():
     print("Saving Comprehensive Comparison")
     print("="*80)
 
-    excel_path = (Path(os.environ.get("DATA_ROOT") or Path(__file__).resolve().parents[2]) / "Outputs/Data/[2025.10.10] comprehensive_methods_comparison.xlsx")
+    excel_path = (Path(os.environ.get("DATA_ROOT") or Path(__file__).resolve().parents[2]) / "Outputs/Data/comprehensive_methods_comparison.xlsx")
 
     # Create Excel with multiple sections in ONE sheet
     with pd.ExcelWriter(excel_path, engine='openpyxl') as writer:
@@ -250,7 +250,7 @@ def main():
     print(f"     3. BEA Special Industries ({len(special_df)} industries)")
 
     # Also save just the comparison DataFrame separately for easy access
-    comparison_only_path = (Path(os.environ.get("DATA_ROOT") or Path(__file__).resolve().parents[2]) / "Outputs/Data/[2025.10.10] multipliers_all_methods.xlsx")
+    comparison_only_path = (Path(os.environ.get("DATA_ROOT") or Path(__file__).resolve().parents[2]) / "Outputs/Data/multipliers_all_methods.xlsx")
     comparison.to_excel(comparison_only_path, index=False, sheet_name='Methods_Comparison')
     print(f"\n[OK] Industry comparison also saved to:")
     print(f"     {comparison_only_path}")

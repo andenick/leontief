@@ -40,10 +40,10 @@ logger = logging.getLogger(__name__)
 # Import international data processors and cross-walk
 try:
     # Use exec to handle date-prefixed files
-    exec(open(Path(__file__).parent / '[2025.10.14] wiod_processor.py').read())
-    exec(open(Path(__file__).parent / '[2025.10.14] oecd_icio_processor.py').read())
-    exec(open(Path(__file__).parent / '[2025.10.14] classification_crosswalk.py').read())
-    exec(open(Path(__file__).parent / '[2025.10.14] wiod_integration.py').read())
+    exec(open(Path(__file__).parent / 'wiod_processor.py').read())
+    exec(open(Path(__file__).parent / 'oecd_icio_processor.py').read())
+    exec(open(Path(__file__).parent / 'classification_crosswalk.py').read())
+    exec(open(Path(__file__).parent / 'wiod_integration.py').read())
 except Exception as e:
     logger.error(f"Error importing international data processors: {e}")
 
@@ -79,7 +79,7 @@ class InternationalIntegration:
         # Load existing WIOD integration if available
         try:
             namespace = {}
-            exec(open(Path(__file__).parent / '[2025.10.14] wiod_integration.py').read(), namespace)
+            exec(open(Path(__file__).parent / 'wiod_integration.py').read(), namespace)
             WIODIntegration = namespace['WIODIntegration']
             self.wiod_integration = WIODIntegration()
         except Exception as e:

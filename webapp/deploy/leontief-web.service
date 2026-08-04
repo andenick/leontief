@@ -1,4 +1,4 @@
-# systemd unit — Wassily (Leontief) web app (non-Docker path)
+# systemd unit — Leontief web app (non-Docker path)
 #
 # Install:
 #   sudo cp leontief-web.service /etc/systemd/system/
@@ -20,7 +20,7 @@
 # the pre-built site_data/ is deployed once per BEA data vintage, not at boot.
 
 [Unit]
-Description=Wassily (Leontief) I-O tables website
+Description=Leontief I-O tables website
 After=network.target
 
 [Service]

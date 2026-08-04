@@ -32,7 +32,7 @@ def test_wiod_integration():
     try:
         # Import WIOD integration using exec with namespace
         integration_namespace = {}
-        exec(open(Path(__file__).parent.parent / 'src' / '[2025.10.14] wiod_integration.py').read(), integration_namespace)
+        exec(open(Path(__file__).parent.parent / 'src' / 'wiod_integration.py').read(), integration_namespace)
 
         # Get the WIODIntegration class from the namespace
         WIODIntegration = integration_namespace['WIODIntegration']
@@ -121,7 +121,7 @@ def demonstrate_integration_capabilities():
 
     try:
         # Import and initialize
-        exec(open(Path(__file__).parent.parent / 'src' / '[2025.10.14] wiod_integration.py').read())
+        exec(open(Path(__file__).parent.parent / 'src' / 'wiod_integration.py').read())
         integration = WIODIntegration()
 
         print("\n1. Data Source Inventory:")

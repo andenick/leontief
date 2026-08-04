@@ -1,4 +1,4 @@
-"""Wassily webapp test suite.
+"""Leontief webapp test suite.
 
 Run with:
     cd webapp

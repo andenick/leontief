@@ -18,7 +18,7 @@ def test_oecd_data_access():
 
     try:
         # Import OECD data access
-        exec(open(Path(__file__).parent.parent / 'src' / '[2025.10.14] oecd_data_access.py').read())
+        exec(open(Path(__file__).parent.parent / 'src' / 'oecd_data_access.py').read())
 
         # Initialize client
         print("1. Initializing OECD Data Access client...")

@@ -32,7 +32,7 @@ except ImportError:
 # Import WIOD processor
 try:
     import sys
-    wiod_processor_path = Path(__file__).parent / '[2025.10.14] wiod_processor.py'
+    wiod_processor_path = Path(__file__).parent / 'wiod_processor.py'
     exec(open(wiod_processor_path).read())
 except ImportError:
     print("Error: WIOD processor not found. Please ensure wiod_processor.py is available.")
@@ -40,7 +40,7 @@ except ImportError:
 except NameError:
     # Handle when __file__ is not defined (during exec)
     try:
-        wiod_processor_path = (Path(os.environ.get("DATA_ROOT") or Path(__file__).resolve().parents[2]) / "Technical/src/[2025.10.14] wiod_processor.py")
+        wiod_processor_path = (Path(os.environ.get("DATA_ROOT") or Path(__file__).resolve().parents[2]) / "Technical/src/wiod_processor.py")
         exec(open(wiod_processor_path).read())
     except Exception as e:
         print(f"Error loading WIOD processor: {e}")

@@ -10,7 +10,7 @@ from pathlib import Path
 sys.path.append(str(Path(__file__).parent.parent / 'src'))
 
 # Import with date prefix
-exec(open(Path(__file__).parent.parent / 'src' / '[2025.10.14] wiod_processor.py').read())
+exec(open(Path(__file__).parent.parent / 'src' / 'wiod_processor.py').read())
 
 # Test the processor
 try:

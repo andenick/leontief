@@ -570,41 +570,41 @@ def main():
     create_leontief_heatmap(
         method1,
         "Method 1: Commodity Technology",
-        output_dir / "[2025.10.10] heatmap_leontief_m1.png",
+        output_dir / "heatmap_leontief_m1.png",
         top_n=50
     )
 
     create_leontief_heatmap(
         method2,
         "Method 2: BEA Official",
-        output_dir / "[2025.10.10] heatmap_leontief_m2.png",
+        output_dir / "heatmap_leontief_m2.png",
         top_n=50
     )
 
     # 2. Correlation heatmap
     create_method_correlation_heatmap(
         method1, method2, method3,
-        output_dir / "[2025.10.10] heatmap_method_correlation.png"
+        output_dir / "heatmap_method_correlation.png"
     )
 
     # 3. Difference heatmap
     create_difference_heatmap(
         method1, method2,
-        output_dir / "[2025.10.10] heatmap_differences_m2_m1.png",
+        output_dir / "heatmap_differences_m2_m1.png",
         top_n=40
     )
 
     # 4. Ratio heatmap
     create_ratio_heatmap(
         method1, method2,
-        output_dir / "[2025.10.10] heatmap_ratios_m2_m1.png",
+        output_dir / "heatmap_ratios_m2_m1.png",
         top_n=40
     )
 
     # 5. Clustered heatmap
     create_clustered_heatmap(
         method1,
-        output_dir / "[2025.10.10] heatmap_clustered.png",
+        output_dir / "heatmap_clustered.png",
         top_n=60
     )
 
@@ -612,7 +612,7 @@ def main():
     create_network_graph(
         method1,
         "Method 1: Commodity Technology",
-        output_dir / "[2025.10.10] network_graph_m1.html",
+        output_dir / "network_graph_m1.html",
         top_n=30,
         threshold=0.1
     )
@@ -620,7 +620,7 @@ def main():
     create_network_graph(
         method2,
         "Method 2: BEA Official",
-        output_dir / "[2025.10.10] network_graph_m2.html",
+        output_dir / "network_graph_m2.html",
         top_n=30,
         threshold=0.1
     )
@@ -628,7 +628,7 @@ def main():
     # 7. Comprehensive comparison
     create_multiplier_comparison_visualization(
         method1, method2, method3,
-        output_dir / "[2025.10.10] comprehensive_comparison.png"
+        output_dir / "comprehensive_comparison.png"
     )
 
     # Summary
@@ -638,7 +638,7 @@ def main():
     print(f"\nGenerated visualizations saved to:")
     print(f"  {output_dir}")
     print(f"\nCreated files:")
-    for file in sorted(output_dir.glob("[2025.10.10]*")):
+    for file in sorted(output_dir.glob("*")):
         print(f"  - {file.name}")
 
     print(f"\nVisualization types:")

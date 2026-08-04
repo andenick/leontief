@@ -1,4 +1,4 @@
-# Wassily (Leontief) website — production image
+# Leontief website — production image
 #
 # DESIGN NOTES
 # ─────────────

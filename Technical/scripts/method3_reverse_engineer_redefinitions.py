@@ -47,7 +47,7 @@ def load_bea_total_requirements():
     return L_bea, mult_bea, bea_data
 
 
-def load_wassily_commodity_tech():
+def load_leontief_commodity_tech():
     """Load our commodity technology results (Method 1)."""
     print("\n" + "="*80)
     print("Loading Leontief Commodity Technology Results")
@@ -57,15 +57,15 @@ def load_wassily_commodity_tech():
 
     print(f"\nLoading: {pkl_path.name}")
     with open(pkl_path, 'rb') as f:
-        wassily_data = pickle.load(f)
+        leontief_data = pickle.load(f)
 
-    L_wassily = wassily_data['L_industry']
-    mult_wassily = wassily_data['output_multipliers']
+    L_leontief = leontief_data['L_industry']
+    mult_leontief = leontief_data['output_multipliers']
 
-    print(f"  Leontief L matrix: {L_wassily.shape}")
-    print(f"  Leontief multipliers: {len(mult_wassily)}")
+    print(f"  Leontief L matrix: {L_leontief.shape}")
+    print(f"  Leontief multipliers: {len(mult_leontief)}")
 
-    return L_wassily, mult_wassily, wassily_data
+    return L_leontief, mult_leontief, leontief_data
 
 
 def identify_special_industries(L_bea):
@@ -127,7 +127,7 @@ def analyze_special_industry_structure(L_bea, special_codes):
                 print(f"    {ind}: {val:.4f}")
 
 
-def compare_common_industries(L_bea, L_wassily, standard_codes):
+def compare_common_industries(L_bea, L_leontief, standard_codes):
     """Compare multipliers for industries common to both methods."""
     print("\n" + "="*80)
     print("Comparing Common Industries")
@@ -135,21 +135,21 @@ def compare_common_industries(L_bea, L_wassily, standard_codes):
 
     # Find common industries
     bea_industries = set(L_bea.columns)
-    wassily_industries = set(L_wassily.columns)
+    leontief_industries = set(L_leontief.columns)
 
-    common = sorted(list(bea_industries & wassily_industries))
+    common = sorted(list(bea_industries & leontief_industries))
 
     print(f"\nCommon industries: {len(common)}")
 
     # Calculate multipliers for common industries
     mult_bea_common = L_bea[common].sum(axis=0)
-    mult_wassily_common = L_wassily[common].sum(axis=0)
+    mult_leontief_common = L_leontief[common].sum(axis=0)
 
     # Create comparison DataFrame
     comparison = pd.DataFrame({
         'Industry': common,
         'BEA_Multiplier': mult_bea_common.values,
-        'Leontief_Multiplier': mult_wassily_common.values
+        'Leontief_Multiplier': mult_leontief_common.values
     })
 
     comparison['Difference'] = comparison['BEA_Multiplier'] - comparison['Leontief_Multiplier']
@@ -210,7 +210,7 @@ def investigate_redefinition_pattern(L_bea, s_codes, standard_codes):
                 print(f"    {ind}: {val:.4f}")
 
 
-def create_approximate_redefinitions(L_wassily, comparison):
+def create_approximate_redefinitions(L_leontief, comparison):
     """
     Attempt to create a 'pseudo-redefinitions' adjustment.
 
@@ -229,7 +229,7 @@ def create_approximate_redefinitions(L_wassily, comparison):
     print(f"This suggests BEA multipliers are ~{avg_ratio:.2f}x our commodity tech values")
 
     # Create scaled version
-    L_adjusted = L_wassily * avg_ratio
+    L_adjusted = L_leontief * avg_ratio
     mult_adjusted = L_adjusted.sum(axis=0)
 
     print(f"\nAdjusted multipliers (simple scaling):")
@@ -250,7 +250,7 @@ def main():
 
     # Load both datasets
     L_bea, mult_bea, bea_data = load_bea_total_requirements()
-    L_wassily, mult_wassily, wassily_data = load_wassily_commodity_tech()
+    L_leontief, mult_leontief, leontief_data = load_leontief_commodity_tech()
 
     # Identify special industries
     special_codes, standard_codes, s_codes, t_codes = identify_special_industries(L_bea)
@@ -259,13 +259,13 @@ def main():
     analyze_special_industry_structure(L_bea, special_codes)
 
     # Compare common industries
-    comparison = compare_common_industries(L_bea, L_wassily, standard_codes)
+    comparison = compare_common_industries(L_bea, L_leontief, standard_codes)
 
     # Investigate redefinition pattern
     investigate_redefinition_pattern(L_bea, s_codes, standard_codes)
 
     # Create approximate adjustment (speculative)
-    L_adjusted, mult_adjusted = create_approximate_redefinitions(L_wassily, comparison)
+    L_adjusted, mult_adjusted = create_approximate_redefinitions(L_leontief, comparison)
 
     # Save results
     print("\n" + "="*80)
@@ -277,14 +277,14 @@ def main():
             'method': 'reverse_engineered_redefinitions',
             'description': 'Speculative attempt to approximate BEA redefinitions',
             'note': 'This is NOT a true replication - requires BEA methodology documentation',
-            'num_industries': L_wassily.shape[0],
+            'num_industries': L_leontief.shape[0],
             'year': 2002
         },
         'L_matrix': L_adjusted,
         'output_multipliers': mult_adjusted,
         'comparison': comparison,
         'special_codes': special_codes,
-        'industries': list(L_wassily.index)
+        'industries': list(L_leontief.index)
     }
 
     output_path = (Path(os.environ.get("DATA_ROOT") or Path(__file__).resolve().parents[2]) / "Outputs/Data/method3_reverse_engineered_2002.pkl")
@@ -296,7 +296,7 @@ def main():
     print(f"\n[OK] Results saved to: {output_path}")
 
     # Save comparison to Excel (one sheet only)
-    excel_path = (Path(os.environ.get("DATA_ROOT") or Path(__file__).resolve().parents[2]) / "Outputs/Data/[2025.10.10] method3_comparison.xlsx")
+    excel_path = (Path(os.environ.get("DATA_ROOT") or Path(__file__).resolve().parents[2]) / "Outputs/Data/method3_comparison.xlsx")
     comparison.to_excel(excel_path, index=False, sheet_name='BEA_vs_Leontief_Common')
     print(f"[OK] Comparison saved to: {excel_path}")
 

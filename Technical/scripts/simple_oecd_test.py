@@ -16,7 +16,7 @@ def main():
     try:
         # Import using exec to handle filename
         namespace = {}
-        exec(open(Path(__file__).parent.parent / 'src' / '[2025.10.14] oecd_data_access.py').read(), namespace)
+        exec(open(Path(__file__).parent.parent / 'src' / 'oecd_data_access.py').read(), namespace)
 
         # Get the class
         OECDDataAccess = namespace['OECDDataAccess']

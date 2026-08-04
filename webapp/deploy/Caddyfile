@@ -1,4 +1,4 @@
-# Caddyfile — Wassily (Leontief) I-O website
+# Caddyfile — Leontief I-O website
 # Caddy 2.8 · automatic HTTPS via Let's Encrypt (no certbot needed)
 # Public subdomain: leontief.heterodata.org → internal app:8080
 #

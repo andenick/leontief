@@ -41,9 +41,9 @@ logger = logging.getLogger(__name__)
 
 # Import required modules
 try:
-    exec(open(Path(__file__).parent / '[2025.10.14] oecd_icio_processor.py').read())
-    exec(open(Path(__file__).parent / '[2025.10.14] classification_crosswalk.py').read())
-    exec(open(Path(__file__).parent / '[2025.10.14] international_integration.py').read())
+    exec(open(Path(__file__).parent / 'oecd_icio_processor.py').read())
+    exec(open(Path(__file__).parent / 'classification_crosswalk.py').read())
+    exec(open(Path(__file__).parent / 'international_integration.py').read())
 except Exception as e:
     logger.error(f"Error importing required modules: {e}")
 
