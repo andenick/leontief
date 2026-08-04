@@ -214,7 +214,7 @@ def export_results(
     sda: pd.DataFrame,
     ghosh: pd.DataFrame,
 ):
-    """Export all results to Druck-compliant single-sheet Excel files."""
+    """Export all results to single-sheet Excel files."""
     OUTPUTS.mkdir(parents=True, exist_ok=True)
     print("\n--- Exporting Results ---")
 

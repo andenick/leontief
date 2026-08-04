@@ -5,7 +5,7 @@ Decomposes changes in output between two time periods into:
 - Final demand effect (changes in demand composition)
 - Interaction term (combined effect)
 
-Reference: Miller & Blair (2009/2022), Ch. 13 — from Wynne KB.
+Reference: Miller & Blair (2009/2022), Ch. 13.
 """
 
 import numpy as np

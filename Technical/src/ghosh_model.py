@@ -6,7 +6,7 @@ sector propagates through downstream industries.
 B = x̂⁻¹Z  (allocation coefficients — share of output sold to each buyer)
 G = (I - B)⁻¹  (Ghosh inverse)
 
-Reference: Miller & Blair (2009), Ch. 12 — from Wynne KB.
+Reference: Miller & Blair (2009), Ch. 12.
 """
 
 import numpy as np

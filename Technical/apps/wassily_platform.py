@@ -743,7 +743,7 @@ def tab_data_export(method1, method2, method3, industry_data):
 
     st.markdown("""
     Export data in various formats for further analysis, integration with other tools,
-    or inclusion in reports. All exports follow **Druck standards** (one sheet per Excel file).
+    or inclusion in reports. Every Excel export contains exactly one sheet, so each file is a single self-describing table.
     """)
 
     st.markdown("---")

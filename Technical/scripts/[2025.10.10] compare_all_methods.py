@@ -8,7 +8,7 @@ Compares three approaches to calculating output multipliers:
 2. Method 2: BEA Total Requirements (direct load)
 3. Method 3: Reverse-Engineered Redefinitions (scaled commodity tech)
 
-Generates comprehensive comparison Excel file (Druck compliant: ONE sheet only!)
+Generates a comprehensive comparison Excel file (one sheet only).
 """
 
 import os
@@ -219,7 +219,7 @@ def main():
     # Generate summary statistics
     summary = generate_summary_statistics(comparison, special_df)
 
-    # Save to Excel (Druck: ONE sheet only!)
+    # Save to Excel (one sheet only)
     print("\n" + "="*80)
     print("Saving Comprehensive Comparison")
     print("="*80)

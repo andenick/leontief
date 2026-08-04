@@ -7,7 +7,7 @@ as an endogenous sector. Type II multipliers capture induced effects
 Ā = [[A,  hc],    where hc = household consumption pattern
      [hr,  0 ]]         hr = labor income coefficients
 
-Reference: Miller & Blair (2009), Ch. 2 — from Wynne KB.
+Reference: Miller & Blair (2009), Ch. 2.
 """
 
 import numpy as np

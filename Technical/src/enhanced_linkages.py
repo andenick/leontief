@@ -5,7 +5,7 @@ Extends the basic Rasmussen indices with:
 - Hirschman classification with spread metrics
 - Hypothetical extraction-based linkage measures
 
-Reference: Miller & Blair (2009), Ch. 12 — from Wynne KB.
+Reference: Miller & Blair (2009), Ch. 12.
 """
 
 import numpy as np

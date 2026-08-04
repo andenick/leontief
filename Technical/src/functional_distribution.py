@@ -3,7 +3,7 @@
 Tracks the wage share (labor's share of income) over time, decomposes
 aggregate changes into within-sector and between-sector components.
 
-Reference: Kalecki, post-Keynesian distribution theory — from Wynne KB.
+Reference: Kalecki, post-Keynesian distribution theory.
 """
 
 import numpy as np

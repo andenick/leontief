@@ -10,7 +10,6 @@ Where:
 
 Reference: Godley & Lavoie (2007) — Monetary Economics
            Lavoie & Zezza (2012) — Selected Writings of Wynne Godley
-           Both from Wynne Knowledge Base.
 """
 
 import numpy as np

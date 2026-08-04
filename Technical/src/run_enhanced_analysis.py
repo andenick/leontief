@@ -1,7 +1,7 @@
 """Run all enhanced analytical modules on 2002 BEA benchmark data.
 
 Executes: enhanced linkages, price model, value analysis, sectoral balances.
-Exports results to single-sheet Excel files (Druck compliant).
+Exports results to single-sheet Excel files.
 
 Usage:
     python run_enhanced_analysis.py

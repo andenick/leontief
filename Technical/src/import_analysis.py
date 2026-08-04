@@ -3,7 +3,7 @@
 Tracks how dependent each sector is on imported intermediate inputs,
 and how this changes over time (globalization indicator).
 
-Reference: Miller & Blair (2009), Ch. 3 — from Wynne KB.
+Reference: Miller & Blair (2009), Ch. 3.
 """
 
 import numpy as np

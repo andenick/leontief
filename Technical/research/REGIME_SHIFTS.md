@@ -128,7 +128,7 @@ This document catalogs every major methodological change in the BEA's Input-Outp
 - BEA "Concepts and Methods of the U.S. I-O Accounts" (Horowitz & Planting, 2009)
 - BEA website: Historical Benchmark I-O Tables page
 - BEA website: Input-Output Accounts Data page
-- Miller & Blair (2009, 2022) — I-O Analysis: Foundations and Extensions (Wynne KB)
+- Miller & Blair (2009, 2022) — I-O Analysis: Foundations and Extensions
 - Leontief.io research: BEA Annual IO Transition Research (2025-10-14)
 - Leontief.io research: Comprehensive IO Resources Guide (2025-10-14)
 

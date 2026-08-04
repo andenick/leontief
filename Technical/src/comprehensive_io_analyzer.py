@@ -95,34 +95,34 @@ class ComprehensiveIOAnalyzer:
         )
         self.logger = logging.getLogger('ComprehensiveIOAnalyzer')
 
-    def load_robin_data(self) -> Dict[str, pd.DataFrame]:
+    def load_source_data(self) -> Dict[str, pd.DataFrame]:
         """
-        Load and process economic data from Robin
+        Load and process the pre-collected BEA source extracts from Inputs/Data.
         """
-        self.logger.info("Loading Robin economic data...")
+        self.logger.info("Loading BEA source extracts...")
 
-        robin_data = {}
+        source_data = {}
 
         # Load BEA NIPA data
-        nipa_file = self.inputs_dir / "Data" / "robin_bea_nipa_data.csv"
+        nipa_file = self.inputs_dir / "Data" / "bea_nipa_data.csv"
         if nipa_file.exists():
-            robin_data['bea_nipa'] = pd.read_csv(nipa_file)
-            self.logger.info(f"Loaded BEA NIPA data: {len(robin_data['bea_nipa'])} records")
+            source_data['bea_nipa'] = pd.read_csv(nipa_file)
+            self.logger.info(f"Loaded BEA NIPA data: {len(source_data['bea_nipa'])} records")
 
         # Load BEA regional data
-        regional_file = self.inputs_dir / "Data" / "robin_bea_regional_data.csv"
+        regional_file = self.inputs_dir / "Data" / "bea_regional_data.csv"
         if regional_file.exists():
-            robin_data['bea_regional'] = pd.read_csv(regional_file)
-            self.logger.info(f"Loaded BEA regional data: {len(robin_data['bea_regional'])} records")
+            source_data['bea_regional'] = pd.read_csv(regional_file)
+            self.logger.info(f"Loaded BEA regional data: {len(source_data['bea_regional'])} records")
 
         # Load real GDP data
-        gdp_file = self.inputs_dir / "Data" / "robin_real_gdp_data.csv"
+        gdp_file = self.inputs_dir / "Data" / "real_gdp_data.csv"
         if gdp_file.exists():
-            robin_data['real_gdp'] = pd.read_csv(gdp_file)
-            self.logger.info(f"Loaded real GDP data: {len(robin_data['real_gdp'])} records")
+            source_data['real_gdp'] = pd.read_csv(gdp_file)
+            self.logger.info(f"Loaded real GDP data: {len(source_data['real_gdp'])} records")
 
-        self.robin_data = robin_data
-        return robin_data
+        self.source_data = source_data
+        return source_data
 
     def complete_2002_analysis(self) -> Dict:
         """
@@ -183,7 +183,7 @@ class ComprehensiveIOAnalyzer:
 
     def expand_to_multiyear_analysis(self) -> Dict:
         """
-        Expand analysis to all available U.S. years using Robin data and existing BEA benchmarks
+        Expand analysis to all available U.S. years using the BEA source extracts and existing BEA benchmarks
         """
         self.logger.info("Expanding to multi-year U.S. analysis...")
 
@@ -239,9 +239,9 @@ class ComprehensiveIOAnalyzer:
                         'status': 'data_missing'
                     })
 
-        # Process Robin NIPA data for time series
-        if hasattr(self, 'robin_data') and 'bea_nipa' in self.robin_data:
-            nipa_data = self.robin_data['bea_nipa'].copy()
+        # Process the BEA NIPA extract for time series
+        if hasattr(self, 'source_data') and 'bea_nipa' in self.source_data:
+            nipa_data = self.source_data['bea_nipa'].copy()
 
             # Clean DataValue column - remove commas and convert to numeric
             nipa_data['DataValue'] = nipa_data['DataValue'].astype(str).str.replace(',', '')
@@ -447,7 +447,7 @@ class ComprehensiveIOAnalyzer:
         start_time = datetime.now()
 
         # Phase 1: Load data
-        self.load_robin_data()
+        self.load_source_data()
 
         # Phase 2: Complete 2002 analysis
         results_2002 = self.complete_2002_analysis()

@@ -5,7 +5,7 @@ Implements the dual (price) side of the Leontief system:
 
 Where p is the vector of prices and v_c is value-added coefficients.
 
-Reference: Miller & Blair (2009), Ch. 3 — from Wynne KB.
+Reference: Miller & Blair (2009), Ch. 3.
 """
 
 import numpy as np

@@ -2,8 +2,7 @@
 
 Decodes the Anu **pipeline-script phase** prefixes so the project's code reads
 as an ordered method instead of noise. The phase vocabulary is the canonical
-Anu "Two Namespaces" script-phase table (<workspace>/docs/
-ANU_FRAMEWORK_OVERVIEW.md § "Two Namespaces"):
+Anu "Two Namespaces" script-phase table:
 
     S## Setup · L## Loading · P## Processing · V## Validation ·
     M## Manual adjustment · A## Analysis · O## Output · E## Exploration

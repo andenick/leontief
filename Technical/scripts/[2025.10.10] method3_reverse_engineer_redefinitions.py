@@ -295,7 +295,7 @@ def main():
 
     print(f"\n[OK] Results saved to: {output_path}")
 
-    # Save comparison to Excel (Druck: one sheet!)
+    # Save comparison to Excel (one sheet only)
     excel_path = (Path(os.environ.get("DATA_ROOT", ".")) / "Output/Data/[2025.10.10] method3_comparison.xlsx")
     comparison.to_excel(excel_path, index=False, sheet_name='BEA_vs_Leontief_Common')
     print(f"[OK] Comparison saved to: {excel_path}")

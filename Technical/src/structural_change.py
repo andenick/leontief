@@ -6,7 +6,7 @@ Implements:
 - Sector concentration (HHI of multipliers)
 - Absolute structural change metric
 
-Reference: Pasinetti (1981) — from Wynne KB.
+Reference: Pasinetti (1981).
 """
 
 import numpy as np

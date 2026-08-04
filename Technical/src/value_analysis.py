@@ -11,7 +11,6 @@ References:
 - Pasinetti (1981) — Structural Change and Economic Growth
 - Foley, Dumenil — Marxian Transformation Problem
 - Shaikh — value theory and I-O applications
-All from Wynne Knowledge Base.
 """
 
 import numpy as np

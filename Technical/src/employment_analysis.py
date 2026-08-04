@@ -4,7 +4,7 @@ Uses compensation of employees as a proxy for labor input to compute
 employment multipliers: total compensation generated per unit of
 final demand in each sector.
 
-Reference: Miller & Blair (2009), Ch. 6 — from Wynne KB.
+Reference: Miller & Blair (2009), Ch. 6.
 """
 
 import numpy as np
