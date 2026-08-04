@@ -26,7 +26,7 @@ services:
       dockerfile: webapp/deploy/Dockerfile
     environment:
       - PYTHONPATH=/app/webapp
-      - LEONTIEF_HOST=${LEONTIEF_HOST:-leontief.nickanderson.us}
+      - LEONTIEF_HOST=${LEONTIEF_HOST:-leontief.heterodata.org}
       - WEB_CONCURRENCY=${WORKERS:-2}
     expose:
       - "8080"

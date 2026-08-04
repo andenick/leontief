@@ -1,10 +1,10 @@
 # Leontief — U.S. Input-Output Tables Analysis
 
-**Leontief** is an open analysis toolkit and website for U.S. and international
-input-output (I-O) accounts. It collects every annual U.S. Bureau of Economic
-Analysis (BEA) I-O table from **1997 through 2024** at the BEA Summary 71-sector
-level, computes the standard derived matrices, and publishes them as
-machine-readable downloads alongside tutorials and reproducible empirical studies.
+**Leontief** is an open analysis toolkit and website for U.S. input-output (I-O)
+accounts. It collects every annual U.S. Bureau of Economic Analysis (BEA) I-O
+table from **1997 through 2024** at the BEA Summary 71-sector level, computes
+the standard derived matrices, and publishes them as machine-readable downloads
+alongside tutorials and reproducible empirical studies.
 
 Named after **Wassily Leontief** (1906–1999), Nobel laureate and pioneer of
 input-output analysis.
@@ -75,7 +75,7 @@ cp .env.example .env
 | Variable | Purpose |
 |----------|---------|
 | `BEA_API_KEY` | **Required to rebuild data.** A free BEA API key — register at <https://apps.bea.gov/API/signup/>. |
-| `DATA_ROOT`   | Optional. Root directory the analysis scripts read/write under (defaults to the current directory). Point it at where you keep the raw/processed data tree. |
+| `DATA_ROOT`   | Optional. Root directory the `Technical/` scripts read and write under; defaults to the repository root. Raw and processed inputs are read from `$DATA_ROOT/Technical/data/`, and every analysis result is written to `$DATA_ROOT/Outputs/Data/`. Set it only if you keep the data tree outside the clone. |
 
 No key is needed merely to **serve** the website from a pre-built cache — see
 `webapp/README.md`.
@@ -84,7 +84,7 @@ No key is needed merely to **serve** the website from a pre-built cache — see
 
 ```bash
 export BEA_API_KEY=your-free-key-here      # PowerShell: $env:BEA_API_KEY="..."
-export DATA_ROOT=/path/to/data             # PowerShell: $env:DATA_ROOT="..."
+export DATA_ROOT=/path/to/data             # optional; PowerShell: $env:DATA_ROOT="..."
 
 python "Technical/src/bea_api_collector.py"
 # then the parsing / analysis scripts under Technical/src and Technical/scripts
@@ -117,9 +117,17 @@ methodological choice, documented on the website's `/methodology` page.
 ## Data provenance & license
 
 All I-O data is sourced from the U.S. Bureau of Economic Analysis (BEA) annual
-input-output accounts, which are U.S. government public domain. The derived
-matrices, documentation, and site content are intended for release under
-**CC BY 4.0** (attribution required); study code bundles under **MIT**.
+input-output accounts, which are U.S. government public domain.
+
+This repository is dual-licensed, and the grant is in force — see
+[`LICENSE`](LICENSE) and [`LICENSES.md`](LICENSES.md):
+
+- **Code** (everything under `Technical/`, `webapp/`, and the study code bundles)
+  is released under the **MIT** licence.
+- **Derived matrices, documentation, and site content** are released under
+  **CC BY 4.0** (attribution required).
+
+BEA source data itself carries no additional restriction from this project.
 
 ---
 

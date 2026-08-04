@@ -69,7 +69,7 @@ class InternationalIntegration:
         Args:
             data_dir (str): Base directory for international data storage
         """
-        self.data_dir = Path(data_dir) if data_dir else (Path(os.environ.get("DATA_ROOT", ".")) / "Technical/data")
+        self.data_dir = Path(data_dir) if data_dir else (Path(os.environ.get("DATA_ROOT") or Path(__file__).resolve().parents[2]) / "Technical/data")
 
         # Initialize data processors
         self.wiod_processor = WIODProcessor(base_path=self.data_dir / "raw/wiod/2016_release")

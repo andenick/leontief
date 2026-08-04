@@ -322,7 +322,7 @@ def main():
     parser = BEATextParser()
 
     # Parse 2002 Use table
-    filepath = (Path(os.environ.get("DATA_ROOT", ".")) / "Technical/data/raw/bea/2002_benchmark/REV_NAICSUseDetail 4-24-08.txt")
+    filepath = (Path(os.environ.get("DATA_ROOT") or Path(__file__).resolve().parents[2]) / "Technical/data/raw/bea/2002_benchmark/REV_NAICSUseDetail 4-24-08.txt")
 
     if not filepath.exists():
         print(f"\n[ERROR] File not found: {filepath}")

@@ -36,7 +36,7 @@ def load_data():
     print("Loading Data")
     print("="*80)
 
-    base_path = (Path(os.environ.get("DATA_ROOT", ".")) / "Output/Data")
+    base_path = (Path(os.environ.get("DATA_ROOT") or Path(__file__).resolve().parents[2]) / "Outputs/Data")
 
     with open(base_path / "industry_by_industry_2002.pkl", 'rb') as f:
         method1 = pickle.load(f)
@@ -555,7 +555,7 @@ def main():
     print("="*80)
 
     # Create output directory
-    output_dir = (Path(os.environ.get("DATA_ROOT", ".")) / "Output/Visualizations")
+    output_dir = (Path(os.environ.get("DATA_ROOT") or Path(__file__).resolve().parents[2]) / "Outputs/Visualizations")
     output_dir.mkdir(parents=True, exist_ok=True)
 
     # Load data

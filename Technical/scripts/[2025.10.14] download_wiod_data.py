@@ -41,7 +41,7 @@ class WIODDownloader:
             base_path: Base path for WIOD data storage
         """
         if base_path is None:
-            self.base_path = (Path(os.environ.get("DATA_ROOT", ".")) / "Technical/data/raw/wiod/2016_release")
+            self.base_path = (Path(os.environ.get("DATA_ROOT") or Path(__file__).resolve().parents[2]) / "Technical/data/raw/wiod/2016_release")
         else:
             self.base_path = Path(base_path)
 

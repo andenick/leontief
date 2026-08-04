@@ -1,6 +1,6 @@
 # Deploy Runbook — Leontief I-O Website
 
-**Subdomain:** `leontief.nickanderson.us`
+**Subdomain:** `leontief.heterodata.org`
 **Stack:** FastAPI + gunicorn/uvicorn · Caddy 2.8 · Cloudflare Tunnel
 **Hosting:** any self-hosted Linux box (go-live GATED — not yet online; see below)
 
@@ -77,7 +77,7 @@ curl http://localhost:8080/healthz
 # Expected: {"status":"ok","site":"Leontief","manifest_present":true,...}
 
 # Via Caddy (on the server, before public DNS is live)
-curl -H "Host: leontief.nickanderson.us" http://localhost/healthz
+curl -H "Host: leontief.heterodata.org" http://localhost/healthz
 ```
 
 ---
@@ -111,7 +111,7 @@ cloudflared tunnel create leontief
 ### 4d. Route DNS
 
 ```bash
-cloudflared tunnel route dns leontief leontief.nickanderson.us
+cloudflared tunnel route dns leontief leontief.heterodata.org
 # Creates a CNAME in Cloudflare DNS pointing to the tunnel
 ```
 
@@ -122,7 +122,7 @@ sudo cloudflared service install
 sudo systemctl enable --now cloudflared
 ```
 
-Cloudflare forwards `leontief.nickanderson.us` → tunnel → `localhost:80` (Caddy)
+Cloudflare forwards `leontief.heterodata.org` → tunnel → `localhost:80` (Caddy)
 → `app:8080` (gunicorn). No router port forwarding needed.
 
 ---
@@ -130,9 +130,9 @@ Cloudflare forwards `leontief.nickanderson.us` → tunnel → `localhost:80` (Ca
 ## 5. Verify external access
 
 ```bash
-curl -I https://leontief.nickanderson.us
+curl -I https://leontief.heterodata.org
 # Expected: HTTP/2 200, server: cloudflare
-curl https://leontief.nickanderson.us/healthz
+curl https://leontief.heterodata.org/healthz
 # Expected: {"status":"ok","site":"Leontief",...}
 ```
 
@@ -147,7 +147,7 @@ execute from step 0 once:
 - [ ] Debian/Ubuntu headless installed; SSH key auth; UFW default-deny
 - [ ] Docker + Compose plugin installed; non-root docker group
 - [ ] Admin access over VPN configured (optional)
-- [ ] `nickanderson.us` DNS nameservers moved to Cloudflare
+- [ ] `heterodata.org` DNS nameservers on Cloudflare
 - [ ] cloudflared installed and authenticated
 
 ---
@@ -159,7 +159,7 @@ When BEA publishes a new I-O vintage:
 1. Obtain new BEA data files; place in `Technical/data/`
 2. Re-run pre-build steps (§1 above)
 3. `docker compose -f webapp/deploy/docker-compose.yml up -d --build`
-4. Verify `curl https://leontief.nickanderson.us/healthz` shows updated counts
+4. Verify `curl https://leontief.heterodata.org/healthz` shows updated counts
 
 ---
 
@@ -184,7 +184,7 @@ sudo systemctl enable --now leontief-web
 |------|------|
 | `Dockerfile` | Production image (python:3.12-slim, vendored assets, pre-built site_data) |
 | `docker-compose.yml` | app + caddy services; no refresh service (static data) |
-| `Caddyfile` | Reverse proxy + automatic HTTPS; `leontief.nickanderson.us` |
+| `Caddyfile` | Reverse proxy + automatic HTTPS; `leontief.heterodata.org` |
 | `nginx.conf` | Equivalent nginx alternative |
 | `leontief-web.service` | systemd unit for non-Docker venv deploy |
 | `.env.example` | Environment variable template (no secrets needed to serve) |

@@ -2,7 +2,7 @@
 
 **Leontief** is a free, public website that publishes all 28 annual U.S. Bureau of Economic Analysis (BEA) input-output tables (1997–2024, 71-sector detail) as machine-readable downloads, alongside an educational Learn track of 10 progressive tutorials and 10 fully reproducible empirical studies.
 
-Live site: `leontief.nickanderson.us` (go-live gated on hosting — see `deploy/README.md`).
+Live site: <https://leontief.heterodata.org> (deployment runbook: `deploy/README.md`).
 
 ---
 
@@ -86,16 +86,35 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-### 2. Pre-build pipeline (already done — site_data/ is populated)
+### 2. Pre-build pipeline (required — `site_data/` is NOT committed)
 
-These scripts generate `site_data/` from source data. They have already been run; you do not need to re-run them unless source data changes.
+`site_data/` is excluded by `webapp/.gitignore`, so on a fresh clone it is empty
+and the server has nothing to serve. You must build it, and building it has real
+upstream prerequisites. The full chain, from nothing to a serving site:
+
+| # | Step | What it needs |
+|---|---|---|
+| 1 | `BEA_API_KEY` in the environment | A free key from <https://apps.bea.gov/API/signup/> |
+| 2 | `python "Technical/src/bea_api_collector.py"` | Network access; pulls 28 annual vintages (1997–2024) from the BEA API into `$DATA_ROOT/Technical/data/raw/` |
+| 3 | `python "Technical/src/bea_api_parser.py"` | Writes the standardized tables to `$DATA_ROOT/Technical/data/processed/annual_71/` |
+| 4 | `python "Technical/src/run_historical_analysis.py"` | Writes the twelve `Outputs/Data/*.xlsx` workbooks that `data_pipeline/build_cache.py` reads |
+| 5 | the four `webapp/data_pipeline/` scripts below | The outputs of steps 2–4 |
+
+Steps 2–4 are the expensive part (a full BEA collection run, not seconds). They
+are only needed if you want to rebuild the data; if you have been given a
+pre-built `site_data/` directory, drop it in at `webapp/site_data/` and skip
+straight to step 3 below.
 
 ```bash
 python data_pipeline/vendor.py          # vendor front-end assets
-python data_pipeline/build_sectors.py   # build sectors.json
-python data_pipeline/build_cache.py     # build site_manifest.json + parquet cache
+python data_pipeline/build_sectors.py   # build sectors.json      (needs step 3 above)
+python data_pipeline/build_cache.py     # build site_manifest.json + parquet cache (needs step 4 above)
 python data_pipeline/run_studies.py     # pre-compute study chart JSON
 ```
+
+Until `site_data/` exists, the site will start but most pages and every download
+will return an error, and much of `webapp/tests/` will fail — that is expected on
+a bare clone, not a bug.
 
 ### 3. Start the dev server
 
@@ -129,7 +148,7 @@ python data_pipeline/selfcheck.py
 
 See `deploy/README.md` for the full production runbook. Summary:
 
-- **Target:** any self-hosted Linux box, `leontief.nickanderson.us`, Cloudflare Tunnel (no open ports)
+- **Target:** any self-hosted Linux box, `leontief.heterodata.org`, Cloudflare Tunnel (no open ports)
 - **Stack:** gunicorn/uvicorn behind Caddy 2, Dockerized
 - **Go-live gate:** hosting box not yet online — runbook is complete and ready to execute
 - **No refresh service:** BEA I-O tables are published annually; redeploy once per vintage

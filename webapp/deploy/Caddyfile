@@ -1,6 +1,6 @@
 # Caddyfile — Wassily (Leontief) I-O website
 # Caddy 2.8 · automatic HTTPS via Let's Encrypt (no certbot needed)
-# Public subdomain: leontief.nickanderson.us → internal app:8080
+# Public subdomain: leontief.heterodata.org → internal app:8080
 #
 # Deployment note: the server must be reachable on ports 80 + 443 for
 # ACME HTTP-01 challenge. With Cloudflare Tunnel + no open router ports,
@@ -9,7 +9,7 @@
 # cloudflared terminate TLS at the edge and have Caddy serve plain HTTP
 # internally on 127.0.0.1:8080 (simplest for our tunnel topology).
 
-leontief.nickanderson.us {
+leontief.heterodata.org {
     # Gzip compression for all text responses
     encode gzip
 

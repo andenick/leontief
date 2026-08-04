@@ -12,10 +12,10 @@ context), so no per-route edits are needed and existing per-route variables are
 preserved. The keys injected here (``ecosystem``, ``nav``, ``site_key``, …) do
 not collide with leontief's page variables.
 
-Reference recipe for the other seven FastAPI+Jinja sites: copy this file, change
-``SITE_KEY`` / ``SITE_TITLE`` / ``DPR_URL`` and the ``NAV`` table to the site's
-real routes, and add the ``context_processors=[chrome.ark_context]`` argument to
-the site's ``Jinja2Templates(...)`` call.
+To reuse this file in another FastAPI+Jinja site: change ``SITE_KEY`` /
+``SITE_TITLE`` / ``DPR_URL`` and the ``NAV`` table to that site's real routes,
+and add the ``context_processors=[chrome.ark_context]`` argument to its
+``Jinja2Templates(...)`` call.
 """
 from __future__ import annotations
 

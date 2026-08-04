@@ -24,7 +24,7 @@ def main():
     print("="*80)
 
     # Load parsed table
-    data_path = (Path(os.environ.get("DATA_ROOT", ".")) / "Technical/data/processed/io_table_2002.pkl")
+    data_path = (Path(os.environ.get("DATA_ROOT") or Path(__file__).resolve().parents[2]) / "Technical/data/processed/io_table_2002.pkl")
 
     print(f"\nLoading parsed I-O table from: {data_path.name}")
 
@@ -202,7 +202,7 @@ def main():
         'key_sectors': key_sector_list
     }
 
-    output_path = (Path(os.environ.get("DATA_ROOT", ".")) / "Output/Data/analysis_results_2002.pkl")
+    output_path = (Path(os.environ.get("DATA_ROOT") or Path(__file__).resolve().parents[2]) / "Outputs/Data/analysis_results_2002.pkl")
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
     with open(output_path, 'wb') as f:
@@ -211,7 +211,7 @@ def main():
     print(f"\n[OK] Results saved to: {output_path}")
 
     # Also save multipliers to Excel
-    excel_path = (Path(os.environ.get("DATA_ROOT", ".")) / "Output/Data/multipliers_2002.xlsx")
+    excel_path = (Path(os.environ.get("DATA_ROOT") or Path(__file__).resolve().parents[2]) / "Outputs/Data/multipliers_2002.xlsx")
     mult_df = pd.DataFrame({
         'Industry': output_multipliers.index,
         'Output_Multiplier': output_multipliers.values,

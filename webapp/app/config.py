@@ -1,10 +1,10 @@
 """Central configuration for the Leontief website.
 
 Resolves project paths and site constants. All paths are computed relative to
-this file so the app works regardless of where the venv lives.
+this file so the app works regardless of where the clone or the venv lives.
 
 Path hierarchy:
-    webapp/app/config.py  ->  webapp/  ->  Leontief/  ->  Projects/  ->  Arcanum/
+    webapp/app/config.py  ->  webapp/  ->  <repository root>
 """
 from __future__ import annotations
 
@@ -15,10 +15,9 @@ from pathlib import Path
 # Root paths
 # ---------------------------------------------------------------------------
 
-# webapp/app/config.py -> webapp/ -> Leontief/
+# webapp/app/config.py -> webapp/ -> <repository root>
 WEBAPP_ROOT: Path = Path(__file__).resolve().parent.parent
-PROJECT_ROOT: Path = WEBAPP_ROOT.parent           # …/Leontief/
-ARCANUM_ROOT: Path = PROJECT_ROOT.parent.parent   # …/Arcanum/  (Leontief -> Projects -> Arcanum)
+PROJECT_ROOT: Path = WEBAPP_ROOT.parent           # the repository root
 
 # ---------------------------------------------------------------------------
 # Project source directories (read-only; populated outside webapp)

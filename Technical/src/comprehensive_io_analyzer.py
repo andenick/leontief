@@ -56,7 +56,7 @@ class ComprehensiveIOAnalyzer:
         self.project_root = Path(project_root)
         self.inputs_dir = self.project_root / "Inputs"
         self.technical_dir = self.project_root / "Technical"
-        self.output_dir = self.project_root / "Output"
+        self.output_dir = self.project_root / "Outputs"
 
         # Initialize sub-components
         if IOAnalyzer is not None:

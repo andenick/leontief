@@ -1,202 +1,173 @@
-# Leontief - Technical Implementation
+# Leontief — Technical Pipeline
 
-**Project:** Input-Output Tables Analysis Tool
-**Language:** Python
-**Last Updated:** October 10, 2025
+**What this directory is:** the data-construction half of the repository. It
+collects U.S. Bureau of Economic Analysis (BEA) input-output tables from the
+public BEA API, derives the standard I-O matrices, runs the analytical models,
+and writes Excel/CSV outputs that the website in `webapp/` then serves.
+
+**Language:** Python 3.11+
 
 ---
 
-## Architecture Overview
+## Architecture overview
 
-**Type:** Monolithic analytical tool
-**Approach:** Modular functions for I-O analysis, unified interface
+**Type:** a library of single-purpose modules plus thin runner scripts.
+There is no framework and no plugin system — each module in `src/` exposes a
+small number of functions or one class, and the runners in `src/run_*.py`
+compose them into an end-to-end pass.
 
-Leontief is designed as a comprehensive I-O analysis tool with:
-- **Data acquisition module** - Download/load I-O tables from various sources
-- **Data processing module** - Standardize and clean I-O tables
-- **Analysis module** - Calculate multipliers, linkages, and structural metrics
-- **Reporting module** - Generate Excel outputs and LaTeX reports
+Four layers:
 
-## Technology Stack
+- **Acquisition** — `src/bea_api_collector.py`, `src/download_satellite_*.py`,
+  `scripts/download_bea_tables.py`, `scripts/download_wiod_data.py`.
+- **Parsing / standardization** — `src/bea_api_parser.py`,
+  `src/gdp_industry_parser.py`, `src/bea_*_parser.py`, `src/io_loader.py`.
+- **Analysis** — the bulk of `src/`: `io_analysis.py`, `ghosh_model.py`,
+  `price_model.py`, `enhanced_linkages.py`, `hypothetical_extraction.py`,
+  `structural_decomposition.py`, `network_centrality.py`, and ~50 more.
+- **Reporting** — `src/run_all_analyses.py`,
+  `src/run_historical_analysis.py`, `src/run_enhanced_analysis.py`, and the
+  LaTeX templates in `docs/`.
 
-### Core Dependencies
+## Technology stack
+
+### Core dependencies
 ```
 pandas>=2.0.0          # Data manipulation
 numpy>=1.24.0          # Numerical computing
 openpyxl>=3.1.0        # Excel file handling
 xlrd>=2.0.0            # Excel file reading (legacy formats)
+requests>=2.31.0       # BEA API access
 ```
 
-### Analysis Tools
+### Analysis
 ```
 scipy>=1.10.0          # Scientific computing (matrix operations)
-networkx>=3.0          # Network analysis (if analyzing I-O as networks)
+networkx>=3.0          # Network analysis of the I-O structure
 ```
 
-### Visualization (Optional)
+### Visualization (optional)
 ```
 matplotlib>=3.7.0      # Static plots
 seaborn>=0.12.0        # Statistical visualizations
 ```
 
-### Documentation
-```
-sphinx>=4.0.0          # Technical documentation (if needed)
-```
+### Streamlit exploration app (optional)
+See `apps/requirements.txt`.
 
-### Development
-```
-pytest>=7.0.0          # Testing framework
-black>=22.0.0          # Code formatting
-flake8>=4.0.0          # Linting
-```
-
-## Setup Instructions
+## Setup
 
 ```bash
-# Navigate to project
-cd "<project-root>"
-
-# Create virtual environment
+# From the repository root
 python -m venv venv
 
-# Activate virtual environment
 # Windows:
 venv\Scripts\activate
 # macOS/Linux:
 # source venv/bin/activate
 
-# Install dependencies (once requirements.txt is created)
 pip install -r requirements.txt
 ```
 
-## Data Strategy
+You need a free BEA API key to run the collectors. Register at
+<https://apps.bea.gov/API/signup/> and set `BEA_API_KEY` in your environment
+(see the root `README.md` for the full environment-variable table).
 
-### Data Sources
+## Data strategy
 
-**U.S. Input-Output Tables:**
+### Data sources
+
+**U.S. input-output tables (the pipeline's actual input):**
 - Source: Bureau of Economic Analysis (BEA)
-- URL: https://www.bea.gov/industry/input-output-accounts-data
-- Vintages: [To be cataloged]
-- Format: Excel files
-- Location: `Technical/data/raw/bea/`
+- URL: <https://www.bea.gov/industry/input-output-accounts-data>
+- Vintages collected: annual Summary-level tables, 1997–2024
+- Access: the BEA API (`src/bea_api_collector.py`), not manual download
+- Landing directory: `Technical/data/raw/bea/`
 
-**International Input-Output Tables:**
-- OECD I-O tables: https://www.oecd.org/sti/ind/input-outputtables.htm
-- WIOD: http://www.wiod.org/
-- [Other sources to be determined]
-- Location: `Technical/data/raw/international/`
+**International tables (experimental, not wired into the website):**
+- OECD I-O and TiVA: <https://www.oecd.org/sti/ind/input-outputtables.htm>
+- WIOD: <http://www.wiod.org/>
+- Landing directory: `Technical/data/raw/international/`
+- Status: `src/oecd_data_access.py`, `src/oecd_icio_processor.py`,
+  `src/wiod_processor.py`, `src/wiod_integration.py`, `src/tiva_analysis.py`,
+  `src/international_integration.py` and `src/classification_crosswalk.py`
+  are standalone and consumed by nothing the website runs. Treat them as
+  work in progress.
 
-### Data Organization
+### Data organization
+
+None of the directories below are committed — the repository is code-only and
+they are created by the collectors on first run.
 
 ```
 Technical/data/
 ├── raw/                    # Original I-O tables as published
-│   ├── bea/               # BEA U.S. I-O tables (by year)
-│   │   ├── 2017/
-│   │   ├── 2012/
-│   │   └── ...
-│   └── international/     # International I-O tables
-│       ├── oecd/
-│       ├── wiod/
-│       └── ...
-├── processed/             # Standardized I-O tables
-│   ├── us/               # Processed U.S. tables
-│   └── international/    # Processed international tables
-└── robin_sourced/        # Data from Robin (if applicable)
+│   ├── bea/                # BEA U.S. I-O tables (by year)
+│   └── international/      # OECD / WIOD downloads
+└── processed/              # Standardized tables (e.g. processed/annual_71/)
 ```
 
-## Code Organization
+Analysis output is written under `Outputs/Data/` at the repository root.
 
-### src/
-[Will document as modules are created]
+## Code organization
 
-**Planned Structure:**
-- `io_loader.py` - Load I-O tables from various formats
-- `io_processor.py` - Standardize and clean I-O tables
-- `io_analysis.py` - Core I-O analysis functions
-  - Calculate Leontief inverse
-  - Compute multipliers
-  - Analyze linkages
-  - Identify key sectors
-- `io_exporter.py` - Export results to Excel/CSV
-- `io_reports.py` - Generate LaTeX reports
+### `src/` (74 files)
+BEA collectors and parsers, the I-O loader, and one module per analytical
+model. Runner entry points:
 
-### scripts/
-[Will document as scripts are created]
+- `run_all_analyses.py` — the standard battery over the processed annual tables
+- `run_historical_analysis.py` — the long-run pass; writes the `Outputs/Data`
+  workbooks the website's cache builder consumes
+- `run_enhanced_analysis.py` — enhanced linkages, price model, value analysis,
+  sectoral balances
+- `vintage_walkthrough.py` — vintage-by-vintage comparison
 
-**Planned Scripts:**
-- `download_bea_tables.py` - Automated download of BEA I-O tables
-- `process_all_tables.py` - Batch processing of I-O tables
-- `generate_reports.py` - Automated report generation
+### `scripts/` (17 files)
+One-off comparison, download, transformation and ad-hoc test scripts. These are
+not a test suite: there is no runner configured for them and they are not part
+of any documented workflow. They are kept because they document how the
+benchmark comparisons were produced.
 
-### configs/
-[Will document configuration files]
+### `apps/` (3 files)
+`leontief_platform.py`, a Streamlit exploration UI over the computed matrices.
+See `apps/README.md`.
 
-**Planned Configs:**
-- `io_sources.yaml` - Data source URLs and metadata
-- `analysis_config.yaml` - Analysis parameters and settings
+### `docs/` (4 files)
+LaTeX templates used to typeset analysis reports.
 
-## Input-Output Analysis Methods
+### `research/` (4 files)
+Research notes on BEA vintage/regime changes and I-O source availability.
 
-### Standard Analyses to Implement:
+## Input-output analysis methods implemented
 
-1. **Leontief Inverse Calculation**
-   - Direct requirements matrix (A)
-   - Total requirements matrix (L = (I - A)^-1)
+1. **Leontief inverse** — direct-requirements matrix `A`; total-requirements
+   matrix `L = (I − A)⁻¹`
+2. **Multipliers** — output, income and employment multipliers
+3. **Linkages** — forward (supply-side), backward (demand-side),
+   Rasmussen indices
+4. **Structural analysis** — key-sector identification, hypothetical
+   extraction, structural decomposition
+5. **Comparative analysis** — time-series change in structure, structural
+   change metrics
+6. **Extended models** — Ghosh supply-side model, price model, dynamic
+   Leontief, closed model, Miyazawa decomposition, RAS updating, embodied
+   energy/water/inequality, and others
 
-2. **Multipliers**
-   - Output multipliers
-   - Income multipliers
-   - Employment multipliers
+## Known constraints
 
-3. **Linkages**
-   - Forward linkages (supply-side)
-   - Backward linkages (demand-side)
-   - Rasmussen indices
+- **Data availability** — not every BEA vintage is published at every
+  aggregation level; the annual series is Summary-level (71 sectors) only.
+- **Format variation** — vintages and countries use different classifications;
+  crosswalking is only partially implemented.
+- **Matrix asymmetry** — `A` is 70×71 and `A_square` is 71×71 for the reasons
+  described in the root `README.md`. This is a property of the source data, not
+  a bug.
+- **International coverage** — the international modules listed above are not
+  integrated and should not be assumed to work end to end.
 
-4. **Structural Analysis**
-   - Key sector identification
-   - Hypothetical extraction
-   - Structural decomposition analysis
+## Testing
 
-5. **Comparative Analysis**
-   - Time-series changes in structure
-   - Cross-country comparisons
-   - Structural change metrics
-
-## Known Constraints
-
-[To be updated as constraints are identified]
-
-- **Data availability**: Not all I-O table vintages may be available
-- **Format variations**: Different vintages/countries may use different formats
-- **Matrix size**: Some I-O tables are very large (100+ sectors)
-
-## Integration Points
-
-### Robin Integration
-[To be determined based on I-O tables location in Robin]
-
-### Future Extensions
-- Web interface for interactive I-O analysis
-- Real-time data updates
-- Custom sector aggregations
-- Extended I-O models (environmental, social accounting matrix)
-
-## Development Notes
-
-See `PROGRESS_LOG.md` for detailed development history and decisions.
-
-## Testing Strategy
-
-[To be developed]
-
-- Unit tests for all analysis functions
-- Validation against published I-O metrics
-- Comparison with known results from literature
-
----
-
-*Created: October 10, 2025*
-*Last Updated: October 10, 2025*
+There is no test suite for `Technical/`. The website's suite lives in
+`webapp/tests/` and is run with `pytest webapp/tests/`. Correctness of the
+pipeline is instead checked by comparison against BEA's published benchmark
+figures — see `scripts/compare_bea_benchmarks.py`.

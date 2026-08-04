@@ -68,7 +68,7 @@ st.markdown("""
 @st.cache_data
 def load_all_methods():
     """Load results from all three methodological approaches."""
-    base_path = (Path(os.environ.get("DATA_ROOT", ".")) / "Output/Data")
+    base_path = (Path(os.environ.get("DATA_ROOT") or Path(__file__).resolve().parents[2]) / "Outputs/Data")
 
     # Method 1: Commodity Technology
     with open(base_path / "industry_by_industry_2002.pkl", 'rb') as f:
@@ -87,7 +87,7 @@ def load_all_methods():
 @st.cache_data
 def load_comparison_data():
     """Load comprehensive comparison data."""
-    excel_path = (Path(os.environ.get("DATA_ROOT", ".")) / "Output/Data/[2025.10.10] comprehensive_methods_comparison.xlsx")
+    excel_path = (Path(os.environ.get("DATA_ROOT") or Path(__file__).resolve().parents[2]) / "Outputs/Data/[2025.10.10] comprehensive_methods_comparison.xlsx")
     return pd.read_excel(excel_path, sheet_name='Complete_Analysis')
 
 @st.cache_data
@@ -871,7 +871,7 @@ def tab_data_export(method1, method2, method3, industry_data):
 # Main application
 ## ==================== NEW TIME-SERIES TABS (1997-2024) ====================
 
-OUTPUTS_DIR = Path(__file__).parent.parent.parent / "Outputs" / "Data"
+OUTPUTS_DIR = Path(os.environ.get("DATA_ROOT") or Path(__file__).resolve().parents[2]) / "Outputs" / "Data"
 REGIME_BREAKS = {2003: "FISIM allocation", 2007: "Supply/Use + Import split"}
 
 
@@ -1092,7 +1092,7 @@ def main():
         method1, method2, method3, industry_data = load_data()
 
     if method1 is None:
-        st.error("Failed to load data. Please check that all required files are in the Output/Data directory.")
+        st.error("Failed to load data. Please check that all required files are in the Outputs/Data directory.")
         return
 
     # Tabs

@@ -57,7 +57,7 @@ class ClassificationCrossWalk:
         Args:
             base_path (str): Base path for cross-walk data storage
         """
-        self.base_path = Path(base_path) if base_path else (Path(os.environ.get("DATA_ROOT", ".")) / "Technical/data/classifications")
+        self.base_path = Path(base_path) if base_path else (Path(os.environ.get("DATA_ROOT") or Path(__file__).resolve().parents[2]) / "Technical/data/classifications")
 
         # Initialize classification systems
         self.isic_rev4_sectors = self._get_isic_rev4_sectors()

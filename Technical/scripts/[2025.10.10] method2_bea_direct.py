@@ -110,7 +110,7 @@ def main():
     print("="*80)
 
     # Path to BEA Total Requirements
-    bea_file = (Path(os.environ.get("DATA_ROOT", ".")) / "Technical/data/raw/bea/benchmarks/ixitr2002/[2009.03.05] IndbyIndTRDetail.txt")
+    bea_file = (Path(os.environ.get("DATA_ROOT") or Path(__file__).resolve().parents[2]) / "Technical/data/raw/bea/benchmarks/ixitr2002/[2009.03.05] IndbyIndTRDetail.txt")
 
     # Load BEA data
     L_bea, mult_bea = load_bea_total_requirements(bea_file)
@@ -133,7 +133,7 @@ def main():
         'industries': list(L_bea.index)
     }
 
-    output_path = (Path(os.environ.get("DATA_ROOT", ".")) / "Output/Data/method2_bea_direct_2002.pkl")
+    output_path = (Path(os.environ.get("DATA_ROOT") or Path(__file__).resolve().parents[2]) / "Outputs/Data/method2_bea_direct_2002.pkl")
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
     with open(output_path, 'wb') as f:
@@ -142,7 +142,7 @@ def main():
     print(f"\n[OK] Results saved to: {output_path}")
 
     # Save multipliers to Excel (one sheet)
-    excel_path = (Path(os.environ.get("DATA_ROOT", ".")) / "Output/Data/[2025.10.10] method2_bea_multipliers.xlsx")
+    excel_path = (Path(os.environ.get("DATA_ROOT") or Path(__file__).resolve().parents[2]) / "Outputs/Data/[2025.10.10] method2_bea_multipliers.xlsx")
     mult_df = pd.DataFrame({
         'Industry': mult_bea.index,
         'Output_Multiplier': mult_bea.values

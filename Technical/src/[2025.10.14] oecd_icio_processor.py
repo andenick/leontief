@@ -51,7 +51,7 @@ class OECDICIOProcessor:
         Args:
             base_path (str): Base path for OECD ICIO data storage
         """
-        self.base_path = Path(base_path) if base_path else (Path(os.environ.get("DATA_ROOT", ".")) / "Technical/data/raw/oecd/icio")
+        self.base_path = Path(base_path) if base_path else (Path(os.environ.get("DATA_ROOT") or Path(__file__).resolve().parents[2]) / "Technical/data/raw/oecd/icio")
 
         # OECD ICIO specifications
         self.countries = self._get_country_list()

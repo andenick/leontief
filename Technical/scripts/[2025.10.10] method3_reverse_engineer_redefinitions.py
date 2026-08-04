@@ -32,7 +32,7 @@ def load_bea_total_requirements():
     print("Loading BEA Total Requirements")
     print("="*80)
 
-    pkl_path = (Path(os.environ.get("DATA_ROOT", ".")) / "Output/Data/method2_bea_direct_2002.pkl")
+    pkl_path = (Path(os.environ.get("DATA_ROOT") or Path(__file__).resolve().parents[2]) / "Outputs/Data/method2_bea_direct_2002.pkl")
 
     print(f"\nLoading: {pkl_path.name}")
     with open(pkl_path, 'rb') as f:
@@ -53,7 +53,7 @@ def load_wassily_commodity_tech():
     print("Loading Leontief Commodity Technology Results")
     print("="*80)
 
-    pkl_path = (Path(os.environ.get("DATA_ROOT", ".")) / "Output/Data/industry_by_industry_2002.pkl")
+    pkl_path = (Path(os.environ.get("DATA_ROOT") or Path(__file__).resolve().parents[2]) / "Outputs/Data/industry_by_industry_2002.pkl")
 
     print(f"\nLoading: {pkl_path.name}")
     with open(pkl_path, 'rb') as f:
@@ -287,7 +287,7 @@ def main():
         'industries': list(L_wassily.index)
     }
 
-    output_path = (Path(os.environ.get("DATA_ROOT", ".")) / "Output/Data/method3_reverse_engineered_2002.pkl")
+    output_path = (Path(os.environ.get("DATA_ROOT") or Path(__file__).resolve().parents[2]) / "Outputs/Data/method3_reverse_engineered_2002.pkl")
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
     with open(output_path, 'wb') as f:
@@ -296,7 +296,7 @@ def main():
     print(f"\n[OK] Results saved to: {output_path}")
 
     # Save comparison to Excel (one sheet only)
-    excel_path = (Path(os.environ.get("DATA_ROOT", ".")) / "Output/Data/[2025.10.10] method3_comparison.xlsx")
+    excel_path = (Path(os.environ.get("DATA_ROOT") or Path(__file__).resolve().parents[2]) / "Outputs/Data/[2025.10.10] method3_comparison.xlsx")
     comparison.to_excel(excel_path, index=False, sheet_name='BEA_vs_Leontief_Common')
     print(f"[OK] Comparison saved to: {excel_path}")
 

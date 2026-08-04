@@ -219,7 +219,7 @@ def compare_results(bea_mult, wassily_mult, bea_L, wassily_L):
     })
 
     # Save comparison
-    output_path = (Path(os.environ.get("DATA_ROOT", ".")) / "Output/Data/bea_wassily_comparison.xlsx")
+    output_path = (Path(os.environ.get("DATA_ROOT") or Path(__file__).resolve().parents[2]) / "Outputs/Data/bea_wassily_comparison.xlsx")
     comparison_df.to_excel(output_path, sheet_name='Multiplier_Comparison')
     print(f"\n[OK] Comparison saved to: {output_path}")
 
@@ -232,8 +232,8 @@ def main():
     print("="*80)
 
     # Paths
-    bea_file = (Path(os.environ.get("DATA_ROOT", ".")) / "Technical/data/raw/bea/benchmarks/ixitr2002/IndbyIndTRDetail.txt")
-    wassily_file = (Path(os.environ.get("DATA_ROOT", ".")) / "Output/Data/industry_by_industry_2002.pkl")
+    bea_file = (Path(os.environ.get("DATA_ROOT") or Path(__file__).resolve().parents[2]) / "Technical/data/raw/bea/benchmarks/ixitr2002/IndbyIndTRDetail.txt")
+    wassily_file = (Path(os.environ.get("DATA_ROOT") or Path(__file__).resolve().parents[2]) / "Outputs/Data/industry_by_industry_2002.pkl")
 
     # Load BEA data
     print("\n[1/3] Loading BEA Total Requirements...")

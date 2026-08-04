@@ -254,7 +254,7 @@ def main():
     parser = BEAHTMLParser()
 
     # Try parsing 2002 Use table
-    filepath = (Path(os.environ.get("DATA_ROOT", ".")) / "Technical/data/raw/bea/2002_benchmark/Use_SUT_Framework_2002.xlsx")
+    filepath = (Path(os.environ.get("DATA_ROOT") or Path(__file__).resolve().parents[2]) / "Technical/data/raw/bea/2002_benchmark/Use_SUT_Framework_2002.xlsx")
 
     if filepath.exists():
         print(f"\nParsing: {filepath.name}")

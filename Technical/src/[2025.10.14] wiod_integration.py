@@ -40,7 +40,7 @@ except ImportError:
 except NameError:
     # Handle when __file__ is not defined (during exec)
     try:
-        wiod_processor_path = (Path(os.environ.get("DATA_ROOT", ".")) / "Technical/src/[2025.10.14] wiod_processor.py")
+        wiod_processor_path = (Path(os.environ.get("DATA_ROOT") or Path(__file__).resolve().parents[2]) / "Technical/src/[2025.10.14] wiod_processor.py")
         exec(open(wiod_processor_path).read())
     except Exception as e:
         print(f"Error loading WIOD processor: {e}")
@@ -67,7 +67,7 @@ class WIODIntegration:
             data_dir: Base data directory for all I-O data sources
         """
         if data_dir is None:
-            self.data_dir = (Path(os.environ.get("DATA_ROOT", ".")) / "Technical/data")
+            self.data_dir = (Path(os.environ.get("DATA_ROOT") or Path(__file__).resolve().parents[2]) / "Technical/data")
         else:
             self.data_dir = Path(data_dir)
 

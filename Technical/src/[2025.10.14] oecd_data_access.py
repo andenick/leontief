@@ -55,7 +55,7 @@ class OECDDataAccess:
             cache_dir (str): Directory for caching downloaded data
             api_key (str): OECD API key (optional for public datasets)
         """
-        self.cache_dir = Path(cache_dir) if cache_dir else (Path(os.environ.get("DATA_ROOT", ".")) / "Technical/data/cache/oecd")
+        self.cache_dir = Path(cache_dir) if cache_dir else (Path(os.environ.get("DATA_ROOT") or Path(__file__).resolve().parents[2]) / "Technical/data/cache/oecd")
         self.api_key = api_key
         self.base_url = "https://stats.oecd.org/sdmx-json/data"
         self.metadata_url = "https://stats.oecd.org/SDMX-JSON/data"

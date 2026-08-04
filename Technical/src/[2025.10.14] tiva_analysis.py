@@ -629,7 +629,7 @@ class TiVAAnalyzer:
             if year not in self.tiva_data:
                 self.calculate_all_tiva_indicators(year)
 
-            output_dir = (Path(os.environ.get("DATA_ROOT", ".")) / "Technical/data/processed/tiva")
+            output_dir = (Path(os.environ.get("DATA_ROOT") or Path(__file__).resolve().parents[2]) / "Technical/data/processed/tiva")
             output_dir.mkdir(parents=True, exist_ok=True)
 
             timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')

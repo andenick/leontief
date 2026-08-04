@@ -179,7 +179,7 @@ def main():
     print("BEA Make Table Parser - Test")
     print("="*80)
 
-    filepath = (Path(os.environ.get("DATA_ROOT", ".")) / "Technical/data/raw/bea/2002_benchmark/REV_NAICSMakeDetail 4-24-08.txt")
+    filepath = (Path(os.environ.get("DATA_ROOT") or Path(__file__).resolve().parents[2]) / "Technical/data/raw/bea/2002_benchmark/REV_NAICSMakeDetail 4-24-08.txt")
 
     if not filepath.exists():
         print(f"\n[ERROR] File not found: {filepath}")
@@ -214,7 +214,7 @@ def main():
         # Save for next step
         print(f"\n[INFO] Saving parsed Make table...")
         import pickle
-        output_path = (Path(os.environ.get("DATA_ROOT", ".")) / "Technical/data/processed/make_table_2002.pkl")
+        output_path = (Path(os.environ.get("DATA_ROOT") or Path(__file__).resolve().parents[2]) / "Technical/data/processed/make_table_2002.pkl")
         output_path.parent.mkdir(parents=True, exist_ok=True)
         with open(output_path, 'wb') as f:
             pickle.dump(make_table, f)
