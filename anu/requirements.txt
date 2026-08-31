@@ -1,0 +1,5 @@
+# Anu replication package — Leontief (BEA Input-Output)
+# Minimal runtime: numpy + pandas only. No key needed to install;
+# BEA_API_KEY (free, https://apps.bea.gov/api/signup/) is needed only by L01.
+numpy>=1.24
+pandas>=2.0

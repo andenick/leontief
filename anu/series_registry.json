@@ -1,0 +1,192 @@
+{
+  "schema_version": "1.0",
+  "project": "leontief",
+  "package": "BEA Input-Output annual matrices, 1997-2024 (71-sector summary level)",
+  "generated_at": "2026-08-14",
+  "notes": "One registry entry per data PRODUCT (matrix/table family), each produced for every year 1997-2024. Units for nominal tables are millions of current dollars, the BEA Input-Output convention at summary level. Coefficient matrices are dimensionless ratios. The Leontief inverse (D001) is BEA's published Total Requirements table, parsed not computed; the derived coefficient matrices (D002, D003) are reconstructed here from BEA's own published tables. The site's analytical series (multipliers, labor share, topology, etc.) are downstream products of these eight families.",
+  "series": [
+    {
+      "series_id": "D001",
+      "title": "Leontief inverse (total requirements, industry x industry)",
+      "description": "BEA-published Total Requirements IxI matrix at summary level. Entry L[i,j] = total dollars of output from industry i required per dollar of final demand for industry j's output. This is the Leontief inverse L = (I - A)^-1 as published by BEA; it is parsed, not computed, in this package.",
+      "source": {
+        "name": "BEA Input-Output Use Tables (Summary), Table 61 - Total Requirements IxI",
+        "url": "https://apps.bea.gov/api/data?&UserID=<KEY>&method=GetData&DatasetName=InputOutput&TableID=61&Year=2024",
+        "api_signup": "https://apps.bea.gov/api/signup/",
+        "retrieved": "2026-08-14",
+        "license": "Public domain (U.S. federal government work)"
+      },
+      "construction": {
+        "method": "direct",
+        "scripts": ["scripts/L01_fetch_bea.py", "scripts/P01_construct_io.py"],
+        "transformations": ["pivot_long_to_matrix", "drop_total_rows_T0xx", "sector_intersection_square"]
+      },
+      "units": "ratio (dollars of gross output per dollar of final demand)",
+      "frequency": "annual",
+      "coverage": {"start": "1997", "end": "2024"},
+      "quality": {
+        "status": "verified",
+        "notes": "Round-trip gate: A_sq = I - L^-1 reconstructed and re-inverted must reproduce L to 1e-12 (see V01)."
+      }
+    },
+    {
+      "series_id": "D002",
+      "title": "Direct requirements, commodity x industry (A = Z / T018)",
+      "description": "Technical-coefficient matrix a_ij = z_ij / x_j, where z_ij comes from the Use table's intermediate flows (commodities x industries) and x_j is the BEA row T018 'Total industry output' (gross output). Shape ~70x71: commodities are not the same set as industries at summary level.",
+      "source": {
+        "name": "BEA Input-Output Use Tables (Summary), Table 259 - Use of Commodities",
+        "url": "https://apps.bea.gov/api/data?&UserID=<KEY>&method=GetData&DatasetName=InputOutput&TableID=259&Year=2024",
+        "api_signup": "https://apps.bea.gov/api/signup/",
+        "retrieved": "2026-08-14",
+        "license": "Public domain (U.S. federal government work)"
+      },
+      "construction": {
+        "method": "formula",
+        "formula": "A = Z / x  (column division), x = Use row T018 Total industry output",
+        "scripts": ["scripts/L01_fetch_bea.py", "scripts/P01_construct_io.py"],
+        "transformations": ["pivot_long_to_matrix", "split_intermediate_VA_FD", "divide_by_gross_output_T018"]
+      },
+      "units": "ratio (dollars of commodity i per dollar of industry j gross output)",
+      "frequency": "annual",
+      "coverage": {"start": "1997", "end": "2024"},
+      "quality": {
+        "status": "verified",
+        "notes": "Denominator rule is load-bearing: dividing by T005 (total intermediate inputs) instead of T018 silently produces a share-of-intermediate-purchases matrix whose columns sum to ~1. V01 gates column sums < 0.999. See dpr/D02 for the defect history."
+      }
+    },
+    {
+      "series_id": "D003",
+      "title": "Direct requirements, industry x industry (A_sq = I - L^-1)",
+      "description": "Square 71x71 industry-by-industry direct requirements, recovered exactly from BEA's own published inverse: A_sq = I - L^-1. Carries L's own row/column labels. Distinct measure from D002 (commodity x industry); the two are not subsets of one another.",
+      "source": {
+        "name": "Derived from D001 (BEA Total Requirements IxI)",
+        "url": "https://apps.bea.gov/api/data?&UserID=<KEY>&method=GetData&DatasetName=InputOutput&TableID=61&Year=2024",
+        "api_signup": "https://apps.bea.gov/api/signup/",
+        "retrieved": "2026-08-14",
+        "license": "Public domain (U.S. federal government work)"
+      },
+      "construction": {
+        "method": "formula",
+        "formula": "A_sq = I - inv(L)",
+        "components": ["D001"],
+        "scripts": ["scripts/P01_construct_io.py"],
+        "transformations": ["numpy_matrix_inversion"]
+      },
+      "units": "ratio (dollars of industry i output per dollar of industry j output)",
+      "frequency": "annual",
+      "coverage": {"start": "1997", "end": "2024"},
+      "quality": {
+        "status": "verified",
+        "notes": "Round-trips to L at machine precision (V01 gate, tol 1e-12)."
+      }
+    },
+    {
+      "series_id": "D004",
+      "title": "Use table (commodities x industries + VA rows + FD columns)",
+      "description": "The full parsed Use of Commodities table: intermediate flows, value-added rows (V001 compensation, ..., VABAS value added at basic prices), final-demand columns (F01x...), and BEA total rows (T005 total intermediate, T018 total industry output).",
+      "source": {
+        "name": "BEA Input-Output Use Tables (Summary), Table 259 - Use of Commodities",
+        "url": "https://apps.bea.gov/api/data?&UserID=<KEY>&method=GetData&DatasetName=InputOutput&TableID=259&Year=2024",
+        "api_signup": "https://apps.bea.gov/api/signup/",
+        "retrieved": "2026-08-14",
+        "license": "Public domain (U.S. federal government work)"
+      },
+      "construction": {
+        "method": "direct",
+        "scripts": ["scripts/L01_fetch_bea.py", "scripts/P01_construct_io.py"],
+        "transformations": ["pivot_long_to_matrix"]
+      },
+      "units": "millions of current US dollars",
+      "frequency": "annual",
+      "coverage": {"start": "1997", "end": "2024"},
+      "quality": {"status": "verified", "notes": "Kept exactly as pivoted from the API response; no rows or columns dropped."}
+    },
+    {
+      "series_id": "D005",
+      "title": "Supply table (make matrix)",
+      "description": "The parsed Supply of Commodities table at summary level: production of commodities by industry, plus imports, margins, and total rows.",
+      "source": {
+        "name": "BEA Input-Output Supply Tables (Summary), Table 262 - Supply of Commodities",
+        "url": "https://apps.bea.gov/api/data?&UserID=<KEY>&method=GetData&DatasetName=InputOutput&TableID=262&Year=2024",
+        "api_signup": "https://apps.bea.gov/api/signup/",
+        "retrieved": "2026-08-14",
+        "license": "Public domain (U.S. federal government work)"
+      },
+      "construction": {
+        "method": "direct",
+        "scripts": ["scripts/L01_fetch_bea.py", "scripts/P01_construct_io.py"],
+        "transformations": ["pivot_long_to_matrix"]
+      },
+      "units": "millions of current US dollars (producer prices)",
+      "frequency": "annual",
+      "coverage": {"start": "1997", "end": "2024"},
+      "quality": {"status": "verified", "notes": "Kept exactly as pivoted from the API response."}
+    },
+    {
+      "series_id": "D006",
+      "title": "Value added by industry",
+      "description": "Value-added rows of the Use table (V001 compensation of employees, V002 taxes, V003 subsidies, ... VABAS value added at basic prices) by industry column.",
+      "source": {
+        "name": "BEA Input-Output Use Tables (Summary), Table 259 - Use of Commodities (V-rows)",
+        "url": "https://apps.bea.gov/api/data?&UserID=<KEY>&method=GetData&DatasetName=InputOutput&TableID=259&Year=2024",
+        "api_signup": "https://apps.bea.gov/api/signup/",
+        "retrieved": "2026-08-14",
+        "license": "Public domain (U.S. federal government work)"
+      },
+      "construction": {
+        "method": "direct",
+        "scripts": ["scripts/L01_fetch_bea.py", "scripts/P01_construct_io.py"],
+        "transformations": ["pivot_long_to_matrix", "select_V_rows"]
+      },
+      "units": "millions of current US dollars",
+      "frequency": "annual",
+      "coverage": {"start": "1997", "end": "2024"},
+      "quality": {"status": "verified", "notes": "Extracted verbatim from the parsed Use table."}
+    },
+    {
+      "series_id": "D007",
+      "title": "Final demand by category",
+      "description": "Final-demand columns of the Use table (personal consumption, gross private fixed investment, change in private inventories, net exports of goods and services, government consumption and investment) by commodity row.",
+      "source": {
+        "name": "BEA Input-Output Use Tables (Summary), Table 259 - Use of Commodities (F-columns)",
+        "url": "https://apps.bea.gov/api/data?&UserID=<KEY>&method=GetData&DatasetName=InputOutput&TableID=259&Year=2024",
+        "api_signup": "https://apps.bea.gov/api/signup/",
+        "retrieved": "2026-08-14",
+        "license": "Public domain (U.S. federal government work)"
+      },
+      "construction": {
+        "method": "direct",
+        "scripts": ["scripts/L01_fetch_bea.py", "scripts/P01_construct_io.py"],
+        "transformations": ["pivot_long_to_matrix", "select_F_columns"]
+      },
+      "units": "millions of current US dollars",
+      "frequency": "annual",
+      "coverage": {"start": "1997", "end": "2024"},
+      "quality": {"status": "verified", "notes": "Extracted verbatim from the parsed Use table."}
+    },
+    {
+      "series_id": "D008",
+      "title": "Total industry output (gross output)",
+      "description": "BEA Use-table row T018 'Total industry output' by industry: the gross-output denominator used for D002 and the site's output-multiplier work.",
+      "source": {
+        "name": "BEA Input-Output Use Tables (Summary), Table 259 - Use of Commodities (row T018)",
+        "url": "https://apps.bea.gov/api/data?&UserID=<KEY>&method=GetData&DatasetName=InputOutput&TableID=259&Year=2024",
+        "api_signup": "https://apps.bea.gov/api/signup/",
+        "retrieved": "2026-08-14",
+        "license": "Public domain (U.S. federal government work)"
+      },
+      "construction": {
+        "method": "direct",
+        "scripts": ["scripts/L01_fetch_bea.py", "scripts/P01_construct_io.py"],
+        "transformations": ["pivot_long_to_matrix", "select_row_T018"]
+      },
+      "units": "millions of current US dollars",
+      "frequency": "annual",
+      "coverage": {"start": "1997", "end": "2024"},
+      "quality": {
+        "status": "verified",
+        "notes": "Row named by BEA code T018, never selected positionally. Fallback identity T005 + VABAS exists in P01 with an explicit error if neither is present."
+      }
+    }
+  ]
+}
