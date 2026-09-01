@@ -137,3 +137,7 @@ Wassily Leontief developed input-output analysis to describe how the sectors of 
 economy depend on one another. His framework turns the structure of production,
 consumption, and trade into something measurable. This project continues that work
 by making the full modern U.S. I-O series openly available and fully reproducible.
+
+## Anu replication package
+
+The [`anu/`](anu/) directory contains a complete data-replication package: `series_registry.json` (the canonical data contract), fetch/process/validate scripts, and Data Provenance Records. See [`anu/README.md`](anu/README.md) to reproduce the data.
