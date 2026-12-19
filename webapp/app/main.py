@@ -15,7 +15,7 @@ from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
-from carson_telemetry import telemetry  # Carson Telemetry Standard §4 (Layer-3 usage events)
+from carson_telemetry import telemetry  # shared telemetry library (Layer-3 usage events)
 
 from app import config as C
 from app import chrome  # Arcanum Site Kit (ASK) v1 — shared-chrome context processor
@@ -86,7 +86,7 @@ def create_app() -> FastAPI:
     )
 
     # ------------------------------------------------------------------
-    # Carson telemetry (TELEMETRY_STANDARD.md §4) — Layer-3 usage events.
+    # Usage telemetry — Layer-3 usage events.
     # Emits one usage_events row per request (surface="rest"/"download") into
     # the shared SQLite DB at $CARSON_TELEMETRY_DB. Download routes are tagged
     # explicitly via telemetry.record_download() in app/routers/api.py, since

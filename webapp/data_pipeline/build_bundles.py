@@ -22,6 +22,7 @@ from __future__ import annotations
 import csv
 import importlib.util
 import json
+import os
 import shutil
 import sys
 import zipfile
@@ -37,9 +38,9 @@ CONTENT = WEBAPP / "content"
 DOWNLOADS = SITE_DATA / "downloads"
 DATA_PIPELINE = WEBAPP / "data_pipeline"
 
-# Arcanum Site Kit make_bundles.py (reproducible-zip + manifest tool)
-# WEBAPP = …/deploy/leontief/webapp -> parents[1] = …/deploy
-_KIT_MAKE_BUNDLES = (WEBAPP.parents[1] / "_shared" / "arcanum-site-kit" / "v1"
+# Arcanum Site Kit make_bundles.py (reproducible-zip + manifest tool).
+# Set SITE_KIT_DIR to the folder that holds the kit's ``tools/`` directory.
+_KIT_MAKE_BUNDLES = (Path(os.environ.get("SITE_KIT_DIR") or WEBAPP / "site_kit")
                      / "tools" / "make_bundles.py")
 
 CC_BY_4 = """Creative Commons Attribution 4.0 International (CC BY 4.0)

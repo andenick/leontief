@@ -1,0 +1,72 @@
+# Recorded exemptions (Portable Paths Standard).  Each entry is narrow: a path glob and a pattern.
+# Letters in brackets keep the private-name list's own terms out of this file.
+
+[[allow]]
+path = ".env.example"
+pattern = "[h]eterodata\\.org"
+reason = "Default public hostname of this project's own website, a public ecosystem host, in the environment template"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "CITATION.cff"
+pattern = "[A]nderson|[N]icholas|[n]ickanderson\\.us|[h]eterodata\\.org"
+reason = "Author name and personal-site link are allowed by the author identity policy; the url key is the project's public website"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "LICENSE"
+pattern = "[A]nderson|[N]icholas"
+reason = "Copyright holder and citation line carry the author name, allowed by the author identity policy"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "webapp/data_pipeline/build_bundles.py"
+pattern = "[A]nderson|[N]ick|[h]eterodata\\.org|[Aa]rcanum"
+reason = "Generates the license and citation text of the download bundles: author name (identity policy), the project's public website, and the shared site-kit name"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "webapp/*"
+pattern = "[h]eterodata\\.org"
+reason = "The project's own public website hostname in app config, templates, content, deploy files and runbooks (folder glob; every flagged line uses the same public host)"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "webapp/app/*"
+pattern = "(?i)[a]rcanum"
+reason = "Names the shared, public site kit (CSS, chrome script, context processor) that the site vendors (folder glob; every flagged line is that kit name)"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "webapp/deploy/*"
+pattern = "[G]erhard"
+reason = "Deploy files say the container base image and proxy layout match a public sibling site; used as a comparison only"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "Technical/src/*"
+pattern = "[S]haikh"
+reason = "Cites a published author (reference comments, module names, function docstrings) for the profit-rate method the module implements (folder glob; every flagged line is that citation)"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "Technical/src/sectoral_balances.py"
+pattern = "[W]ynne [G]odley"
+reason = "Names the economist whose three-sector identity the module implements, in a docstring and a bibliography line; unrelated to any internal name"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "webapp/content/*"
+pattern = "[S]haikh|[L]uigi [P]asinetti"
+reason = "Learning text, studies and bibliography cite published economists by name (folder glob; every flagged line is such a citation)"
+owner = "repository-maintainer"
+review_by = 2027-06-30

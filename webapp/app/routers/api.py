@@ -37,7 +37,7 @@ from typing import Any
 from fastapi import APIRouter, HTTPException, Query
 from fastapi.responses import JSONResponse, Response
 
-from carson_telemetry import telemetry  # Carson Telemetry Standard §4 (download events)
+from carson_telemetry import telemetry  # shared telemetry library (download events)
 
 from app import config as C
 

@@ -49,7 +49,7 @@ detailed guide: **[`webapp/README.md`](webapp/README.md)**.
 
 ---
 
-## Quick start
+## Setup
 
 ### 1. Clone and create a virtual environment
 
@@ -79,6 +79,11 @@ cp .env.example .env
 
 No key is needed merely to **serve** the website from a pre-built cache — see
 `webapp/README.md`.
+
+Check the setup: `python scripts/check_setup.py` prints `OK <name>` or `MISSING <name>: <how to fix>`
+for every variable in `.env.example` and exits 1 if a required one is missing (none is required to
+serve the website). Path handling lives in one module, `paths.py` (command line, then environment
+variable, then `.env`, then `portable_paths.toml`, then a default inside the repository).
 
 ### 3. Rebuild the source data (optional)
 

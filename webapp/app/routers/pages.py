@@ -29,7 +29,7 @@ def _t(request: Request):
 
 def _prov_globals() -> dict:
     """Honest site-wide provenance facts for the shared .ark-provenance panel
-    (Carson DNA A7/A10). Read once from the data manifest so the build/retrieval
+    (site standards A7/A10). Read once from the data manifest so the build/retrieval
     date, coverage years and sector count are real, never invented."""
     try:
         manifest = DS.load_manifest()
