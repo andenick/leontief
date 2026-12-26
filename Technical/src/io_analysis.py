@@ -65,10 +65,17 @@ class IOAnalyzer:
         if self.Z is None or self.x is None:
             raise ValueError("Transactions matrix (Z) and total output (x) required")
 
-        # Calculate A = Z / x (broadcasting division by output)
-        # Avoid division by zero
-        x_safe = self.x.replace(0, np.nan)
-        self.A = self.Z.div(x_safe, axis=1).fillna(0)
+        if not (self.x.index.is_unique and self.Z.columns.is_unique and self.Z.index.is_unique):
+            raise ValueError("Sector labels must be unique")
+        x = self.x.reindex(self.Z.columns).astype(float)
+        if not np.isfinite(x).all() or (x < 0).any():
+            raise ValueError("Every buyer requires finite, nonnegative output")
+        if not np.isfinite(self.Z.to_numpy(dtype=float)).all():
+            raise ValueError("Invalid transaction value")
+        if self.Z.loc[:, x.eq(0)].ne(0).any().any():
+            raise ValueError("Zero-output buyers cannot have intermediate inputs")
+        self.A = self.Z.div(x.replace(0, np.nan), axis=1).fillna(0)
+        self.L = None
 
         # Validate: all elements should be between 0 and 1
         if (self.A < 0).any().any():
@@ -101,21 +108,19 @@ class IOAnalyzer:
         if self.A is None:
             self.calculate_direct_requirements_matrix()
 
-        # Create identity matrix
         n = self.A.shape[0]
+        if (not n or n != self.A.shape[1] or not self.A.index.is_unique
+                or not self.A.columns.is_unique or not self.A.index.isin(self.A.columns).all()):
+            raise ValueError("Inversion requires the same unique supplier and buyer sectors")
+        self.A = self.A.reindex(columns=self.A.index)
         I = np.eye(n)
-
-        # Calculate (I - A)
-        I_minus_A = I - self.A.values
-
-        # Check if (I - A) is invertible
-        det = np.linalg.det(I_minus_A)
-        if np.abs(det) < 1e-10:
-            logger.error(f"(I - A) is singular or near-singular (det = {det})")
-            raise ValueError("Cannot invert (I - A) matrix")
-
-        # Calculate Leontief inverse: L = (I - A)^{-1}
-        L_values = linalg.inv(I_minus_A)
+        I_minus_A = I - self.A.to_numpy(dtype=float)
+        if not np.isfinite(I_minus_A).all():
+            raise ValueError("Invalid direct requirement")
+        # A determinant shrinks exponentially even for well-conditioned systems.
+        if np.linalg.cond(I_minus_A) * n * np.finfo(float).eps >= 1:
+            raise ValueError("Singular or numerically ill-conditioned (I - A)")
+        L_values = linalg.solve(I_minus_A, I)
 
         # Convert to DataFrame with same index/columns as A
         self.L = pd.DataFrame(L_values, index=self.A.index, columns=self.A.columns)
@@ -195,12 +200,18 @@ class IOAnalyzer:
                 va_total = self.VA
 
             # Calculate coefficients: v = VA / x
-            x_safe = self.x.replace(0, np.nan)
-            v = (va_total / x_safe).fillna(0)
+            x = self.x.reindex(self.L.index)
+            added = va_total.reindex(self.L.index)
+            if (x.eq(0) & added.ne(0)).any():
+                raise ValueError("Nonzero value added with zero output")
+            v = (added / x.replace(0, np.nan)).mask(x.eq(0), 0.0)
         else:
             v = value_added_coefficients
 
         # Calculate income multipliers: v × L
+        v = v.reindex(self.L.index)
+        if not np.isfinite(v.to_numpy(dtype=float)).all():
+            raise ValueError("Every sector requires a finite value-added coefficient")
         income_multipliers = v.values @ self.L.values
         income_multipliers = pd.Series(income_multipliers, index=self.L.columns)
         income_multipliers.name = "Income Multiplier"
